@@ -93,16 +93,13 @@
       bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
 
-  /* ---------- quiz ---------- */
+  /* ---------- session ---------- */
   .hidden{display:none !important}
-  .quizbar{position:sticky;top:0;z-index:20;background:rgba(238,243,250,.94);
+  .questionbar{position:sticky;top:0;z-index:20;background:rgba(238,243,250,.94);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:10px 0 8px}
-  .quizbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .questionbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .qpos{font-weight:800;font-size:16px}
   .qpos span{color:var(--muted);font-weight:600}
-  .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;background:var(--surface);
-    border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;min-height:38px;display:inline-flex;align-items:center;gap:7px}
-  .timer.low{color:var(--bad);border-color:var(--bad-line);background:var(--bad-bg)}
   .answered{color:var(--muted);font-size:13.5px;font-weight:600}
   .btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;
     padding:10px 18px;min-height:44px;font-weight:700;font-size:14.5px}
@@ -256,7 +253,6 @@
 
   /* thanh tiến độ chạy mượt đơn giản */
   .progress > div{transition:width .3s ease}
-  .timer{transition:color .2s ease,border-color .2s ease,background-color .2s ease}
 
   /* chuyển câu: trượt ngang ngắn + mờ dần */
   @keyframes qNext{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
@@ -302,61 +298,21 @@
   }
 
 
-  /* ---------- làm bài kiểu quiz trong giao diện cũ: biết đáp án ngay sau chọn ---------- */
-  .howto{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .howto li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
-  .howto li b{color:var(--ink)}
-  .howto .howto-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);
-    color:var(--accent);display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:13px;margin-top:1px}
-
-  /* HUD điểm / chuỗi: chip trắng gọn như giao diện cũ */
-  .hud{display:inline-flex;align-items:center;gap:7px;background:var(--surface);color:var(--ink);
-    border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;
-    font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;min-height:38px}
-  .hud svg{width:17px;height:17px;flex:none}
-  .hud .hud-label{font-weight:600;font-size:12.5px;color:var(--muted)}
-  .hud-streak svg{fill:#b9c8dc}
-  .hud-streak.hot{border-color:#f0b98a;background:var(--amber-soft)}
-  .hud-streak.hot svg{fill:var(--orange)}
-  .hud-points svg{fill:var(--orange)}
-  @keyframes hudPop{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
-  .hud.pop{animation:hudPop .3s ease}
-  .btn-quit{margin-left:auto}
-
-  /* thanh thời gian từng câu */
-  .timebar-row{display:flex;align-items:center;gap:12px;margin-top:10px}
-  .timebar{flex:1;height:10px;border-radius:99px;background:var(--surface2);
-    border:1px solid var(--line);overflow:hidden}
-  #time-fill{height:100%;width:100%;border-radius:99px;
-    background:linear-gradient(90deg,var(--accent),var(--orange));transition:width .12s linear}
-  .timebar.low #time-fill{background:linear-gradient(90deg,var(--bad-line),var(--bad))}
-  .time-num{flex:none;min-width:52px;text-align:center;background:var(--surface);color:var(--ink);
-    border:1.5px solid var(--line);font-weight:800;font-size:16px;border-radius:10px;padding:5px 10px;
-    font-variant-numeric:tabular-nums}
-  .time-num.low{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
-
-  /* đáp án A-D dạng danh sách như cũ (kiểu .opt ở trên), đúng xanh / sai đỏ */
+  /* ---------- làm bài đơn giản: chọn đáp án hiện ngay kết quả ---------- */
   .opt-text{flex:1;min-width:0}
-  .feedback .fb-sub{display:block;font-size:13.5px;font-weight:600;opacity:.88;margin-top:3px}
-  .feedback.timeout{background:var(--amber-soft);color:var(--amber);border:1.5px solid #e8b08a}
   .btn-continue{width:100%;min-height:52px;border:none;border-radius:14px;margin-top:14px;
     background:linear-gradient(90deg,#0a4d9e,#0d63c9);color:var(--accent-ink);
     font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(10,77,158,.30)}
   .btn-continue:active{transform:translateY(1px)}
-  .quiz-progress{height:8px;border-radius:99px;background:var(--surface2);
-    border:1px solid var(--line);margin-top:16px;overflow:hidden}
-  .quiz-progress > div{height:100%;width:0%;border-radius:99px;
+  .btn-quit{margin-left:auto}
+  .question-progress{height:8px;border-radius:99px;background:var(--surface2);
+    border:1px solid var(--line);margin-top:10px;overflow:hidden}
+  .question-progress > div{height:100%;width:0%;border-radius:99px;
     background:linear-gradient(90deg,var(--accent),var(--orange));transition:width .3s ease}
-  .quiz-progress-label{color:var(--muted);font-size:13px;font-weight:600;
-    text-align:center;margin:8px 0 0}
   @media (max-width:560px){
-    .hud .hud-label{display:none}
-    .quizbar-row{gap:6px;flex-wrap:nowrap}
-    .quizbar-row .qpos{font-size:14.5px;white-space:nowrap}
-    .hud{padding:5px 10px;font-size:13.5px;min-height:36px;gap:5px}
-    .hud svg{width:15px;height:15px}
-    .btn-quit{padding:7px 12px;font-size:13.5px;min-height:36px;white-space:nowrap}
+    .questionbar-row{gap:8px;flex-wrap:nowrap}
+    .questionbar-row .qpos{font-size:15px;white-space:nowrap}
+    .btn-quit{padding:8px 14px;font-size:14px;min-height:40px;white-space:nowrap}
   }
 
   /* ---------- bản in sạch (xuất PDF / Ctrl+P ở màn kết quả) ---------- */
@@ -460,7 +416,7 @@
     <div class="top">
       <h1>Trắc nghiệm thử <span class="thin">GDQPAN</span></h1>
       <span class="pill" id="bank-pill">648 câu</span>
-      <p class="sub">Quiz HP1 (Đường lối quốc phòng, an ninh) và HP2 (Công tác quốc phòng và an ninh) — chọn đáp án là biết đúng/sai ngay. Câu hỏi và thứ tự đáp án được xáo trộn mỗi lượt chơi.</p>
+      <p class="sub">HP1 (Đường lối quốc phòng, an ninh) và HP2 (Công tác quốc phòng và an ninh) — chọn đáp án là hiện ngay đúng/sai và đáp án đúng. Câu hỏi và thứ tự đáp án được xáo trộn mỗi lượt làm.</p>
     </div>
 
     <div class="card">
@@ -478,43 +434,22 @@
     </div>
 
     <div class="card">
-      <h2 class="sec"><span class="step">3</span>Cách chơi</h2>
-      <ul class="howto">
-        <li><span class="howto-num">1</span>
-          <span><b>Biết đáp án ngay sau khi chọn</b> — đáp án đúng tô xanh kèm dấu tích, chọn sai tô đỏ kèm dấu X.</span></li>
-        <li><span class="howto-num">2</span>
-          <span><b>Mỗi câu 60 giây.</b> Trả lời càng nhanh điểm càng cao, tối đa 1.000 điểm/câu, cộng thêm thưởng chuỗi đúng liên tiếp.</span></li>
-        <li><span class="howto-num">3</span>
-          <span><b>Hết giờ</b> câu đó tính bỏ trống, đáp án đúng vẫn hiện ra rồi tự chuyển câu tiếp theo.</span></li>
-      </ul>
-      <div class="startbar">
+      <div class="startbar" style="margin-top:0">
         <span class="poolinfo" id="pool-info"></span>
-        <button type="button" class="btn-primary" id="btn-start">Bắt đầu quiz</button>
+        <button type="button" class="btn-primary" id="btn-start">Bắt đầu làm bài</button>
       </div>
     </div>
-    <p class="tips">Phím tắt khi chơi: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án, <kbd>Enter</kbd> chuyển câu tiếp theo.</p>
+    <p class="tips">Phím tắt khi làm bài: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án, <kbd>Enter</kbd> sang câu tiếp theo sau khi đã chọn đáp án.</p>
   </section>
 
-  <!-- ============ QUIZ ============ -->
-  <section id="screen-quiz" class="hidden">
-    <div class="quizbar">
-      <div class="quizbar-row">
+  <!-- ============ LÀM BÀI ============ -->
+  <section id="screen-question" class="hidden">
+    <div class="questionbar">
+      <div class="questionbar-row">
         <span class="qpos" id="qpos">Câu 1 <span>/ 40</span></span>
-        <span class="hud hud-streak" id="hud-streak" title="Chuỗi trả lời đúng liên tiếp">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3.5 5.6-3.5 9a3.5 3.5 0 0 0 7 0c0-1.2-.5-2.2-1.2-3.2C16.9 9.4 19 11.4 19 14.5A7 7 0 0 1 5 14.5C5 8.6 10.6 6.4 12 2z"/></svg>
-          <b id="streak-num">0</b><span class="hud-label">chuỗi đúng</span>
-        </span>
-        <span class="hud hud-points" id="hud-points" title="Điểm quiz">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg>
-          <b id="points-num">0</b><span class="hud-label">điểm</span>
-        </span>
         <button type="button" class="btn btn-submit btn-quit" id="btn-quit">Kết thúc</button>
       </div>
-
-      <div class="timebar-row">
-        <div class="timebar" id="timebar"><div id="time-fill"></div></div>
-        <span class="time-num" id="timer" aria-label="Số giây còn lại của câu này">60</span>
-      </div>
+      <div class="question-progress" aria-hidden="true"><div id="progress-fill"></div></div>
     </div>
 
     <div class="card qcard" id="qcard">
@@ -522,11 +457,8 @@
       <p class="qtext" id="qtext"></p>
       <div class="opts" id="opts"></div>
       <div class="feedback" id="feedback" role="status"></div>
-      <button type="button" class="btn-continue hidden" id="btn-next">Tiếp tục →</button>
+      <button type="button" class="btn-continue hidden" id="btn-next">Câu tiếp theo →</button>
     </div>
-
-    <div class="quiz-progress"><div id="progress-fill"></div></div>
-    <p class="quiz-progress-label" id="answered-info"></p>
   </section>
 
   <!-- ============ RESULT ============ -->
@@ -694,13 +626,11 @@ function buildSetup(){
   var take = sel.count === 0 ? pool : Math.min(sel.count, pool);
   $("pool-info").innerHTML = "Phạm vi <b>" + esc(scopeLabel(sel.scope)) + "</b> có <b>" + pool
     + " câu</b> — đề này gồm <b>" + take + " câu</b>"
-    + ", <b>60 giây/câu</b>, chọn xong biết đáp án ngay.";
+    + " — chọn đáp án là hiện ngay kết quả.";
 }
 
 /* ---------------- trạng thái bài làm ---------------- */
-var quiz = null; /* {items, idx, scope, countSel, startedAt, points, streak, bestStreak, qDeadline, timerId, advanceId, finished} */
-
-var QUESTION_SEC = 60; /* thời gian cho mỗi câu */
+var session = null; /* {items, idx, scope, countSel, startedAt, finished, resultInfo} */
 
 function makeItems(rawList){
   return rawList.map(function(q){
@@ -709,90 +639,44 @@ function makeItems(rawList){
     }));
     return {
       hp:q.hp, lesson:q.lesson, num:q.num, q:q.q,
-      opts:opts, chosen:-1, locked:false, timedOut:false, points:0
+      opts:opts, chosen:-1, locked:false
     };
   });
 }
 
-function startQuiz(rawList, scope, countSel){
-  stopTimer();
+function startSession(rawList, scope, countSel){
   $("print-sheet").innerHTML = "";
-  quiz = {
+  session = {
     items: makeItems(rawList),
     idx: 0, scope: scope, countSel: countSel,
-    startedAt: Date.now(), finished: false,
-    points: 0, streak: 0, bestStreak: 0,
-    qDeadline: 0, timerId: null, advanceId: null
+    startedAt: Date.now(), finished: false
   };
-  showScreen("quiz");
+  showScreen("question");
   renderQuestion("next");
-  quiz.timerId = setInterval(tickTimer, 100);
   window.scrollTo(0,0);
 }
 
 function showScreen(name){
-  ["setup","quiz","result"].forEach(function(s){
+  ["setup","question","result"].forEach(function(s){
     $("screen-" + s).classList.toggle("hidden", s !== name);
   });
   var el = $("screen-" + name);
   el.classList.remove("screen-enter"); void el.offsetWidth; el.classList.add("screen-enter");
 }
 
-function stopTimer(){
-  if (!quiz) return;
-  if (quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId = null; }
-  if (quiz.advanceId){ clearTimeout(quiz.advanceId); quiz.advanceId = null; }
-}
-
-/* thanh thời gian của câu hiện tại */
-function tickTimer(){
-  if (!quiz || quiz.finished) return;
-  var it = quiz.items[quiz.idx];
-  if (!it || it.locked) return;
-  var leftMs = quiz.qDeadline - Date.now();
-  if (leftMs <= 0){ timeoutQuestion(); return; }
-  paintTime(leftMs);
-}
-function paintTime(leftMs){
-  var frac = Math.max(0, Math.min(1, leftMs / (QUESTION_SEC * 1000)));
-  $("time-fill").style.width = (frac * 100) + "%";
-  var sec = Math.ceil(leftMs / 1000);
-  var num = $("timer");
-  num.textContent = sec;
-  var low = sec <= 10;
-  num.classList.toggle("low", low);
-  $("timebar").classList.toggle("low", low);
-}
-
 function answeredCount(){
-  return quiz.items.filter(function(it){ return it.locked; }).length;
+  return session.items.filter(function(it){ return it.locked; }).length;
 }
-function fmtPoints(n){
-  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-function updateHud(popPoints){
-  $("points-num").textContent = fmtPoints(quiz.points);
-  $("streak-num").textContent = quiz.streak;
-  $("hud-streak").classList.toggle("hot", quiz.streak >= 3);
-  if (popPoints){
-    var h = $("hud-points");
-    h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
-  }
-  var done = answeredCount(), total = quiz.items.length;
-  $("answered-info").textContent = "Đã trả lời " + done + "/" + total + " câu";
+function updateProgress(){
+  var done = answeredCount(), total = session.items.length;
   $("progress-fill").style.width = (total ? (done / total * 100) : 0) + "%";
 }
 
 function renderQuestion(dir){
-  var it = quiz.items[quiz.idx];
-  $("qpos").innerHTML = "Câu " + (quiz.idx + 1) + " <span>/ " + quiz.items.length + "</span>";
+  var it = session.items[session.idx];
+  $("qpos").innerHTML = "Câu " + (session.idx + 1) + " <span>/ " + session.items.length + "</span>";
   $("qtag").textContent = it.hp + " · Bài " + it.lesson + " · Câu gốc " + it.num;
   $("qtext").textContent = it.q;
-  if (!it.locked){
-    quiz.qDeadline = Date.now() + QUESTION_SEC * 1000;
-    paintTime(QUESTION_SEC * 1000);
-  }
-
   $("opts").innerHTML = it.opts.map(function(o, i){
     var cls = "opt", mark = "";
     if (it.locked){
@@ -818,20 +702,12 @@ function renderQuestion(dir){
   var fb = $("feedback");
   if (it.locked){
     var correctIdx = it.opts.findIndex(function(o){ return o.correct; });
-    if (it.timedOut){
-      fb.className = "feedback show timeout";
-      fb.innerHTML = "Hết giờ! Đáp án đúng là " + LETTERS[correctIdx] + "."
-        + '<span class="fb-sub">Câu này tính bỏ trống · chuỗi đúng bị ngắt</span>';
-    } else if (it.opts[it.chosen].correct){
+    if (it.opts[it.chosen].correct){
       fb.className = "feedback show good";
-      fb.innerHTML = "✓ Chính xác! +" + fmtPoints(it.points) + " điểm"
-        + '<span class="fb-sub">'
-        + (quiz.streak >= 2 ? "Chuỗi đúng x" + quiz.streak + " — giữ phong độ nhé!" : "Đáp án " + LETTERS[correctIdx] + " là đáp án đúng.")
-        + "</span>";
+      fb.textContent = "✓ Chính xác! Đáp án đúng là " + LETTERS[correctIdx] + ".";
     } else {
       fb.className = "feedback show bad";
-      fb.innerHTML = "✕ Chưa đúng. Đáp án đúng là " + LETTERS[correctIdx] + "."
-        + '<span class="fb-sub">Chuỗi đúng bị ngắt — câu sau gỡ lại nhé.</span>';
+      fb.textContent = "✕ Chưa đúng. Đáp án đúng là " + LETTERS[correctIdx] + ".";
     }
   } else {
     fb.className = "feedback";
@@ -840,7 +716,7 @@ function renderQuestion(dir){
 
   var nextBtn = $("btn-next");
   nextBtn.classList.toggle("hidden", !it.locked);
-  nextBtn.textContent = quiz.idx === quiz.items.length - 1 ? "Xem kết quả →" : "Tiếp tục →";
+  nextBtn.textContent = session.idx === session.items.length - 1 ? "Xem kết quả →" : "Câu tiếp theo →";
 
   var qc = $("qcard");
   qc.classList.remove("q-enter-next","q-enter-prev");
@@ -849,70 +725,37 @@ function renderQuestion(dir){
     void qc.offsetWidth;
     qc.classList.add(dir === "next" ? "q-enter-next" : "q-enter-prev");
   }
-  updateHud(false);
+  updateProgress();
 }
 
-/* điểm: 600 điểm gốc + tối đa 400 theo tốc độ + thưởng chuỗi đúng (tối đa +250) */
-function pointsFor(leftMs, streakAfter){
-  var speed = Math.round(400 * Math.max(0, Math.min(1, leftMs / (QUESTION_SEC * 1000))) / 10) * 10;
-  var streakBonus = Math.min(250, Math.max(0, streakAfter - 1) * 50);
-  return 600 + speed + streakBonus;
-}
-
+/* chọn đáp án: khóa lựa chọn, hiện ngay đúng/sai; bấm "Câu tiếp theo" mới đi tiếp */
 function choose(i){
-  if (!quiz || quiz.finished) return;
-  var it = quiz.items[quiz.idx];
+  if (!session || session.finished) return;
+  var it = session.items[session.idx];
   if (it.locked) return;
-  var leftMs = Math.max(0, quiz.qDeadline - Date.now());
   it.chosen = i;
   it.locked = true;
   var correct = it.opts[i].correct;
-  if (correct){
-    quiz.streak += 1;
-    quiz.bestStreak = Math.max(quiz.bestStreak, quiz.streak);
-    it.points = pointsFor(leftMs, quiz.streak);
-    quiz.points += it.points;
-  } else {
-    quiz.streak = 0;
-  }
-  paintTime(leftMs);
   renderQuestion();
-  updateHud(correct);
   var btn = document.querySelector('[data-opt="' + i + '"]');
-  if (btn) btn.classList.add(correct ? "fx-correct" : "fx-wrong");
-  scheduleAdvance(correct ? 1600 : 3000);
+  if (btn && !correct) btn.classList.add("fx-wrong");
+  var nextBtn = $("btn-next");
+  if (nextBtn) nextBtn.focus({ preventScroll: true });
 }
 
-function timeoutQuestion(){
-  var it = quiz.items[quiz.idx];
-  if (it.locked || quiz.finished) return;
-  it.locked = true;
-  it.timedOut = true;
-  quiz.streak = 0;
-  paintTime(0);
-  renderQuestion();
-  scheduleAdvance(3000);
-}
-
-function scheduleAdvance(ms){
-  if (quiz.advanceId) clearTimeout(quiz.advanceId);
-  quiz.advanceId = setTimeout(nextQuestion, ms);
-}
 function nextQuestion(){
-  if (!quiz || quiz.finished) return;
-  if (quiz.advanceId){ clearTimeout(quiz.advanceId); quiz.advanceId = null; }
-  if (quiz.idx >= quiz.items.length - 1){ finishQuiz(false); return; }
-  quiz.idx += 1;
+  if (!session || session.finished) return;
+  if (session.idx >= session.items.length - 1){ finishSession(false); return; }
+  session.idx += 1;
   renderQuestion("next");
   window.scrollTo(0,0);
 }
 
 /* ---------------- nộp bài & kết quả ---------------- */
-function finishQuiz(auto){
-  if (!quiz || quiz.finished) return;
-  quiz.finished = true;
-  stopTimer();
-  var items = quiz.items;
+function finishSession(auto){
+  if (!session || session.finished) return;
+  session.finished = true;
+  var items = session.items;
   var right = 0, wrong = 0, blank = 0;
   items.forEach(function(it){
     if (it.chosen < 0) blank++;
@@ -921,12 +764,11 @@ function finishQuiz(auto){
   });
   var total = items.length;
   var score = total ? Math.round(right / total * 100) / 10 : 0;
-  var usedSec = Math.round((Date.now() - quiz.startedAt) / 1000);
-  quiz.resultInfo = { right:right, wrong:wrong, blank:blank, total:total,
-    score:score, usedSec:usedSec, finishedAt:Date.now(),
-    points:quiz.points, bestStreak:quiz.bestStreak };
+  var usedSec = Math.round((Date.now() - session.startedAt) / 1000);
+  session.resultInfo = { right:right, wrong:wrong, blank:blank, total:total,
+    score:score, usedSec:usedSec, finishedAt:Date.now() };
 
-  $("result-pill").textContent = scopeLabel(quiz.scope) + " · Quiz · " + total + " câu";
+  $("result-pill").textContent = scopeLabel(session.scope) + " · " + total + " câu";
   showScore(score, total ? (right / total * 100) : 0);
 
 
@@ -935,8 +777,6 @@ function finishQuiz(auto){
     + "<span>Sai <b class='r'>" + wrong + "</b></span>"
     + "<span>Bỏ trống <b>" + blank + "</b></span>"
     + "<span>Tổng <b>" + total + " câu</b></span>"
-    + "<span>Điểm quiz <b>" + fmtPoints(quiz.points) + "</b></span>"
-    + "<span>Chuỗi đúng dài nhất <b>x" + quiz.bestStreak + "</b></span>"
     + "<span>Thời gian <b>" + fmtTime(usedSec) + "</b></span>";
 
   /* bảng theo bài */
@@ -1000,7 +840,7 @@ function showScore(score, pct){
 }
 
 function renderReview(filter){
-  var html = quiz.items.map(function(it, qi){
+  var html = session.items.map(function(it, qi){
     var isRight = it.chosen >= 0 && it.opts[it.chosen].correct;
     var isBlank = it.chosen < 0;
     if (filter === "wrong" && isRight) return "";
@@ -1043,9 +883,9 @@ function fileStamp(d){
 function scoreText(score){ return score.toFixed(1).replace(".", ","); }
 
 function collectExport(){
-  if (!quiz || !quiz.finished) return null;
+  if (!session || !session.finished) return null;
   var right = 0, wrong = 0, blank = 0;
-  var rows = quiz.items.map(function(it, qi){
+  var rows = session.items.map(function(it, qi){
     var correctIdx = it.opts.findIndex(function(o){ return o.correct; });
     var isBlank = it.chosen < 0;
     var isRight = !isBlank && it.opts[it.chosen].correct;
@@ -1061,18 +901,15 @@ function collectExport(){
       result: isBlank ? "Bỏ trống" : (isRight ? "Đúng" : "Sai")
     };
   });
-  var info = quiz.resultInfo || {};
+  var info = session.resultInfo || {};
   var total = rows.length;
   return {
     rows: rows, right: right, wrong: wrong, blank: blank, total: total,
     score: (typeof info.score === "number") ? info.score
       : (total ? Math.round(right / total * 100) / 10 : 0),
     usedSec: (typeof info.usedSec === "number") ? info.usedSec
-      : Math.round((Date.now() - quiz.startedAt) / 1000),
-    scope: scopeLabel(quiz.scope),
-    mode: "Quiz — biết đáp án ngay",
-    points: (typeof info.points === "number") ? info.points : quiz.points,
-    bestStreak: (typeof info.bestStreak === "number") ? info.bestStreak : quiz.bestStreak,
+      : Math.round((Date.now() - session.startedAt) / 1000),
+    scope: scopeLabel(session.scope),
     exportedAt: new Date()
   };
 }
@@ -1103,12 +940,11 @@ function exportTXT(){
   if (!d) return;
   var lines = [];
   lines.push("TRẮC NGHIỆM THỬ GDQPAN — KẾT QUẢ BÀI LÀM");
-  lines.push("Phạm vi: " + d.scope + " · Chế độ: " + d.mode + " · Tổng số câu: " + d.total);
+  lines.push("Phạm vi: " + d.scope + " · Tổng số câu: " + d.total);
   lines.push("Xuất lúc: " + fmtDateTime(d.exportedAt));
   lines.push("");
   lines.push("Điểm: " + scoreText(d.score) + "/10");
   lines.push("Đúng: " + d.right + " · Sai: " + d.wrong + " · Bỏ trống: " + d.blank);
-  lines.push("Điểm quiz: " + fmtPoints(d.points) + " · Chuỗi đúng dài nhất: x" + d.bestStreak);
   lines.push("Thời gian làm bài: " + fmtDuration(d.usedSec));
   lines.push("");
   lines.push("------------------------------------------------------------");
@@ -1134,7 +970,6 @@ function exportCSV(){
   var out = [];
   out.push([csvCell("Trắc nghiệm thử GDQPAN — Kết quả bài làm")].join(","));
   out.push([csvCell("Phạm vi"), csvCell(d.scope)].join(","));
-  out.push([csvCell("Chế độ"), csvCell(d.mode)].join(","));
   out.push([csvCell("Xuất lúc"), csvCell(fmtDateTime(d.exportedAt))].join(","));
   out.push([csvCell("Điểm"), csvCell(scoreText(d.score) + "/10")].join(","));
   out.push([csvCell("Đúng"), csvCell(d.right)].join(","));
@@ -1142,8 +977,6 @@ function exportCSV(){
   out.push([csvCell("Bỏ trống"), csvCell(d.blank)].join(","));
   out.push([csvCell("Tổng số câu"), csvCell(d.total)].join(","));
   out.push([csvCell("Thời gian làm bài"), csvCell(fmtDuration(d.usedSec))].join(","));
-  out.push([csvCell("Điểm quiz"), csvCell(d.points)].join(","));
-  out.push([csvCell("Chuỗi đúng dài nhất"), csvCell(d.bestStreak)].join(","));
   out.push("");
   out.push(["STT", "Học phần/Bài", "Câu gốc", "Nội dung câu hỏi",
     "Đáp án bạn chọn", "Nội dung đáp án bạn chọn",
@@ -1172,7 +1005,7 @@ function buildPrintInner(d){
       + '</td><td class="' + cls + '">' + r.result + "</td></tr>";
   }).join("");
   return '<h1 class="ps-title">Trắc nghiệm thử GDQPAN — Kết quả bài làm</h1>'
-    + '<p class="ps-meta">' + esc(d.scope) + " · " + esc(d.mode) + " · " + d.total
+    + '<p class="ps-meta">' + esc(d.scope) + " · " + d.total
     + " câu · Xuất lúc " + fmtDateTime(d.exportedAt) + "</p>"
     + '<div class="ps-summary">'
     + '<span class="ps-score">Điểm <b>' + scoreText(d.score) + "/10</b></span>"
@@ -1180,8 +1013,6 @@ function buildPrintInner(d){
     + "<span>Sai <b>" + d.wrong + "</b></span>"
     + "<span>Bỏ trống <b>" + d.blank + "</b></span>"
     + "<span>Thời gian <b>" + fmtDuration(d.usedSec) + "</b></span>"
-    + "<span>Điểm quiz <b>" + fmtPoints(d.points) + "</b></span>"
-    + "<span>Chuỗi đúng dài nhất <b>x" + d.bestStreak + "</b></span>"
     + "</div>"
     + '<table class="ps-table"><thead><tr><th>STT</th><th>Bài</th><th>Câu hỏi</th>'
     + "<th>Bạn chọn</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead><tbody>"
@@ -1277,7 +1108,7 @@ function makePdfPage(d, first){
     head = '<div class="pdf-head"><div class="pdf-head-main">'
       + '<h1 class="pdf-title">Trắc nghiệm thử <span class="thin">GDQPAN</span>'
       + " — Kết quả bài làm</h1>"
-      + '<p class="pdf-meta">' + esc(d.scope) + " · " + esc(d.mode) + " · " + d.total
+      + '<p class="pdf-meta">' + esc(d.scope) + " · " + d.total
       + " câu · Xuất lúc " + fmtDateTime(d.exportedAt) + "</p></div>"
       + '<div class="pdf-score"><div class="pdf-score-num">' + scoreText(d.score)
       + '</div><div class="pdf-score-of">/ 10 điểm</div></div></div>'
@@ -1288,9 +1119,7 @@ function makePdfPage(d, first){
       + '<span class="pdf-chip">Tổng <b>' + d.total + " câu</b></span>"
       + '<span class="pdf-chip">Thời gian làm bài <b>' + fmtDuration(d.usedSec)
       + "</b></span>"
-      + '<span class="pdf-chip">Điểm quiz <b>' + fmtPoints(d.points) + "</b></span>"
-      + '<span class="pdf-chip">Chuỗi đúng dài nhất <b>x' + d.bestStreak
-      + "</b></span></div>";
+      + "</div>";
   } else {
     head = '<div class="pdf-head-compact">'
       + '<h1 class="pdf-title-sm">Trắc nghiệm thử <span class="thin">GDQPAN</span>'
@@ -1305,7 +1134,7 @@ function makePdfPage(d, first){
     + "</colgroup><thead><tr><th>STT</th><th>Bài</th><th>Câu hỏi</th>"
     + "<th>Bạn chọn</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead>"
     + "<tbody></tbody></table>"
-    + '<div class="pdf-foot"><span>GDQPAN · ' + esc(d.scope) + " · " + esc(d.mode)
+    + '<div class="pdf-foot"><span>GDQPAN · ' + esc(d.scope)
     + '</span><span class="pdf-pageno"></span></div>';
   return page;
 }
@@ -1379,7 +1208,7 @@ async function exportPDF(){
     });
     pdf.setProperties({
       title: "Kết quả bài làm GDQPAN — " + scoreText(d.score) + "/10",
-      subject: d.scope + " · " + d.mode + " · " + d.total + " câu"
+      subject: d.scope + " · " + d.total + " câu"
     });
     for (var i = 0; i < pages.length; i++){
       banner.textContent = "Đang tạo PDF… trang " + (i + 1) + " / " + pages.length;
@@ -1458,21 +1287,21 @@ $("overlay").addEventListener("click", function(e){
 $("btn-start").addEventListener("click", function(){
   var pool = shuffle(poolFor(sel.scope));
   var take = sel.count === 0 ? pool.length : Math.min(sel.count, pool.length);
-  startQuiz(pool.slice(0, take), sel.scope, sel.count);
+  startSession(pool.slice(0, take), sel.scope, sel.count);
 });
 
 $("btn-next").addEventListener("click", nextQuestion);
 
 $("btn-quit").addEventListener("click", function(){
-  var remaining = quiz.items.length - answeredCount();
-  if (remaining === 0){ finishQuiz(false); return; }
-  openModal("Kết thúc bài quiz?",
+  var remaining = session.items.length - answeredCount();
+  if (remaining === 0){ finishSession(false); return; }
+  openModal("Kết thúc bài làm?",
     "Bạn còn " + remaining + " câu chưa trả lời. Kết thúc bây giờ các câu đó tính là bỏ trống, kết quả và đáp án đúng sẽ hiện ở màn kết quả.",
-    "Kết thúc", function(){ finishQuiz(false); });
+    "Kết thúc", function(){ finishSession(false); });
 });
 
 $("btn-redo-wrong").addEventListener("click", function(){
-  var wrongRaw = quiz.items
+  var wrongRaw = session.items
     .filter(function(it){ return it.chosen < 0 || !it.opts[it.chosen].correct; })
     .map(function(it){
       var options = {}, answer = "A";
@@ -1480,17 +1309,17 @@ $("btn-redo-wrong").addEventListener("click", function(){
       return { hp:it.hp, lesson:it.lesson, num:it.num, q:it.q, options:options, answer:answer };
     });
   if (!wrongRaw.length) return;
-  startQuiz(shuffle(wrongRaw), quiz.scope, quiz.countSel);
+  startSession(shuffle(wrongRaw), session.scope, session.countSel);
 });
 
 $("btn-again").addEventListener("click", function(){
-  var pool = shuffle(poolFor(quiz.scope));
-  var take = quiz.countSel === 0 ? pool.length : Math.min(quiz.countSel, pool.length);
-  startQuiz(pool.slice(0, take), quiz.scope, quiz.countSel);
+  var pool = shuffle(poolFor(session.scope));
+  var take = session.countSel === 0 ? pool.length : Math.min(session.countSel, pool.length);
+  startSession(pool.slice(0, take), session.scope, session.countSel);
 });
 
 $("btn-new").addEventListener("click", function(){
-  quiz = null; $("print-sheet").innerHTML = "";
+  session = null; $("print-sheet").innerHTML = "";
   buildSetup(); showScreen("setup"); window.scrollTo(0,0);
 });
 
@@ -1512,10 +1341,10 @@ document.addEventListener("keydown", function(e){
     if (e.key === "Escape") closeModal();
     return;
   }
-  if (!quiz || quiz.finished || $("screen-quiz").classList.contains("hidden")) return;
-  var it = quiz.items[quiz.idx];
+  if (!session || session.finished || $("screen-question").classList.contains("hidden")) return;
+  var it = session.items[session.idx];
   if (it && it.locked){
-    if (e.key === "Enter" || e.key === "ArrowRight") nextQuestion();
+    if (e.key === "Enter" || e.key === "ArrowRight"){ e.preventDefault(); nextQuestion(); }
     return;
   }
   var k = e.key.toUpperCase();
