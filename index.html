@@ -164,12 +164,16 @@
     right:calc(12px + env(safe-area-inset-right,0px));
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.97);border:1.5px solid var(--line);border-radius:14px;
-    color:var(--ink);text-decoration:none;font-size:15px;font-weight:800;line-height:1.35;
-    padding:10px 16px;box-shadow:0 8px 22px rgba(18,52,99,.18);
-    transition:border-color .15s,transform .15s}
-  .insta-btn svg{width:20px;height:20px;display:block;flex:none}
-  .insta-btn:hover{border-color:#c13584;transform:translateY(-1px)}
+    background:radial-gradient(circle farthest-corner at 32% 100%,
+      #feda75 0%,#fa7e1e 28%,#d62976 58%,#962fbf 82%,#4f5bd5 100%);
+    border:1.5px solid transparent;border-radius:14px;
+    color:#fff;text-shadow:0 1px 2px rgba(120,20,60,.4);
+    text-decoration:none;font-size:15px;font-weight:800;line-height:1.35;
+    padding:10px 16px;box-shadow:0 8px 22px rgba(214,41,118,.35);
+    transition:filter .15s,transform .15s}
+  .insta-btn svg{width:20px;height:20px;display:block;flex:none;
+    filter:drop-shadow(0 1px 2px rgba(120,20,60,.4))}
+  .insta-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
   .insta-btn:active{transform:translateY(0)}
   .insta-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
   @media print{.insta-btn{display:none !important}}
@@ -630,14 +634,10 @@
 <footer class="page-footer" id="page-footer">Phòng 620 chưa ai có người yêu =)))</footer>
 <a class="insta-btn" href="https://www.instagram.com/uuwsa__/" target="_blank" rel="noopener noreferrer"
   aria-label="Instagram uuwsa__" title="Instagram: uuwsa__">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <defs><linearGradient id="insta-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/>
-      <stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/>
-    </linearGradient></defs>
-    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#insta-grad)"/>
-    <circle cx="12" cy="12" r="4.4" stroke="url(#insta-grad)"/>
-    <circle cx="17.4" cy="6.6" r="1.15" fill="url(#insta-grad)" stroke="none"/>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+    <circle cx="12" cy="12" r="4.4"/>
+    <circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/>
   </svg>
   <span>uuwsa__</span>
 </a>
