@@ -318,6 +318,69 @@
     #print-sheet{display:block !important}
   }
 
+  /* ---------- trang PDF tải về (A4 ngang, render phía client) ---------- */
+  #btn-export-pdf:disabled{cursor:wait;opacity:.75}
+  #pdf-stage{position:fixed;inset:0;z-index:80;overflow:hidden;
+    background:rgba(238,243,250,.97)}
+  .pdf-banner{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;
+    background:#0a4d9e;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;
+    padding:12px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(10,77,158,.35)}
+  .pdf-page{position:relative;width:1123px;height:794px;margin:86px auto 24px;
+    background:#fff;color:#12233a;overflow:hidden;flex:none;
+    padding:34px 44px 52px;box-shadow:0 18px 50px rgba(18,52,99,.22);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .pdf-accent{height:7px;border-radius:99px;margin-bottom:20px;
+    background:linear-gradient(90deg,#0a4d9e 0%,#0d63c9 58%,#e85d10 100%)}
+  .pdf-head{display:flex;align-items:flex-start;gap:24px}
+  .pdf-head-main{flex:1;min-width:0}
+  .pdf-title{font-size:27px;font-weight:800;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+  .pdf-title .thin{color:#0a4d9e}
+  .pdf-meta{color:#46586e;font-size:13.5px;margin:0}
+  .pdf-score{flex:none;text-align:center;color:#fff;border-radius:16px;padding:12px 26px 10px;
+    background:linear-gradient(135deg,#0a4d9e,#0d63c9 70%,#e85d10 135%)}
+  .pdf-score-num{font-size:36px;font-weight:800;line-height:1.05}
+  .pdf-score-of{font-size:12px;font-weight:600;opacity:.85}
+  .pdf-summary{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 18px}
+  .pdf-chip{border:1.5px solid #d5e0ee;background:#f2f6fc;border-radius:999px;
+    padding:7px 16px;font-size:13.5px;font-weight:600;color:#46586e}
+  .pdf-chip b{color:#12233a}
+  .pdf-chip.ok{background:#dcf3e4;border-color:#1f9d55;color:#146c3c}
+  .pdf-chip.ok b{color:#146c3c}
+  .pdf-chip.no{background:#fde4e2;border-color:#d6453d;color:#b3261e}
+  .pdf-chip.no b{color:#b3261e}
+  .pdf-chip.skip{background:#fdeeda;border-color:#e8b08a;color:#c2410c}
+  .pdf-chip.skip b{color:#c2410c}
+  .pdf-head-compact{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+  .pdf-title-sm{font-size:18px;font-weight:800;margin:0}
+  .pdf-title-sm .thin{color:#0a4d9e}
+  .pdf-meta-sm{margin-left:auto;color:#46586e;font-size:13px;font-weight:600;white-space:nowrap}
+  .pdf-meta-sm b{color:#0a4d9e}
+  table.pdf-table{width:100%;border-collapse:collapse;table-layout:fixed;
+    font-size:13px;line-height:1.5}
+  table.pdf-table th{background:#0a4d9e;color:#fff;font-size:12.5px;font-weight:700;
+    text-align:left;padding:10px 11px}
+  table.pdf-table th:first-child{border-radius:10px 0 0 0}
+  table.pdf-table th:last-child{border-radius:0 10px 0 0}
+  table.pdf-table td{padding:9px 11px;vertical-align:top;word-wrap:break-word;
+    border-bottom:1px solid #d5e0ee}
+  table.pdf-table tr.zebra td{background:#f2f6fc}
+  .pdf-stt{font-weight:800;color:#0a4d9e;text-align:center}
+  .pdf-src{font-weight:700;white-space:nowrap}
+  .pdf-src small{display:block;font-weight:500;color:#46586e;font-size:11.5px}
+  .pdf-letter{font-weight:800}
+  .pdf-letter-good{color:#146c3c}
+  .pdf-letter-bad{color:#b3261e}
+  .pdf-blank{color:#c2410c;font-style:italic;font-weight:600}
+  .pdf-pill{display:inline-block;font-weight:800;font-size:12px;white-space:nowrap;
+    padding:4px 11px;border-radius:999px}
+  .pdf-pill-ok{background:#dcf3e4;color:#146c3c}
+  .pdf-pill-no{background:#fde4e2;color:#b3261e}
+  .pdf-pill-skip{background:#fdeeda;color:#c2410c}
+  .pdf-foot{position:absolute;left:44px;right:44px;bottom:20px;display:flex;gap:16px;
+    color:#7a8ca3;font-size:11.5px;font-weight:600;
+    border-top:1px solid #d5e0ee;padding-top:9px}
+  .pdf-foot .pdf-pageno{margin-left:auto;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -431,7 +494,7 @@
       <div class="exportbar">
         <span class="export-label">Xuất bài làm:</span>
         <div class="export-btns">
-          <button type="button" class="btn btn-export" id="btn-export-pdf" aria-label="Xuất bài làm thành PDF qua cửa sổ in">Xuất <span class="fmt">PDF</span></button>
+          <button type="button" class="btn btn-export" id="btn-export-pdf" aria-label="Tải bài làm dạng file PDF">Tải <span class="fmt">PDF</span></button>
           <button type="button" class="btn btn-export" id="btn-export-txt" aria-label="Tải bài làm dạng file văn bản TXT">Xuất <span class="fmt">TXT</span></button>
           <button type="button" class="btn btn-export" id="btn-export-csv" aria-label="Tải bài làm dạng bảng CSV mở bằng Excel">Xuất <span class="fmt">CSV</span></button>
         </div>
@@ -1034,8 +1097,197 @@ var PRINT_CSS =
   + ".ps-skip{color:#c2410c;font-weight:800;white-space:nowrap}"
   + "@media print{body{margin:0}.ps-toolbar{display:none}}";
 
-function exportPDF(){
+/* ---- PDF tải trực tiếp: render từng trang A4 ngang rồi ghép bằng jsPDF ---- */
+var pdfBusy = false;
+var pdfLibsPromise = null;
+function loadScriptOnce(src){
+  return new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    var timer = setTimeout(function(){ cleanup(); reject(new Error("timeout")); }, 15000);
+    function cleanup(){ clearTimeout(timer); s.onload = null; s.onerror = null; }
+    s.onload = function(){ cleanup(); resolve(); };
+    s.onerror = function(){ cleanup(); reject(new Error("load fail")); };
+    s.src = src;
+    document.head.appendChild(s);
+  });
+}
+function loadPdfLibs(){
+  if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+  if (!pdfLibsPromise){
+    pdfLibsPromise = loadScriptOnce(
+        "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js")
+      .then(function(){
+        return loadScriptOnce(
+          "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      })
+      .then(function(){
+        if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF)
+          throw new Error("lib missing");
+      })
+      .catch(function(e){ pdfLibsPromise = null; throw e; });
+  }
+  return pdfLibsPromise;
+}
+
+function pdfRowHTML(r){
+  var chosen, pill;
+  if (!r.chosenLetter){
+    chosen = '<span class="pdf-blank">Bỏ trống</span>';
+    pill = '<span class="pdf-pill pdf-pill-skip">Bỏ trống</span>';
+  } else if (r.result === "Đúng"){
+    chosen = '<span class="pdf-letter pdf-letter-good">' + r.chosenLetter + ".</span> "
+      + esc(r.chosenText);
+    pill = '<span class="pdf-pill pdf-pill-ok">✓ Đúng</span>';
+  } else {
+    chosen = '<span class="pdf-letter pdf-letter-bad">' + r.chosenLetter + ".</span> "
+      + esc(r.chosenText);
+    pill = '<span class="pdf-pill pdf-pill-no">✕ Sai</span>';
+  }
+  return '<td class="pdf-stt">' + r.stt + '</td>'
+    + '<td class="pdf-src">' + esc(r.source) + "<small>Câu gốc " + r.num + "</small></td>"
+    + "<td>" + esc(r.q) + "</td><td>" + chosen + "</td>"
+    + '<td><span class="pdf-letter pdf-letter-good">' + r.correctLetter + ".</span> "
+    + esc(r.correctText) + "</td><td>" + pill + "</td>";
+}
+
+function makePdfPage(d, first){
+  var page = document.createElement("div");
+  page.className = "pdf-page";
+  var head;
+  if (first){
+    head = '<div class="pdf-head"><div class="pdf-head-main">'
+      + '<h1 class="pdf-title">Trắc nghiệm thử <span class="thin">GDQPAN</span>'
+      + " — Kết quả bài làm</h1>"
+      + '<p class="pdf-meta">' + esc(d.scope) + " · " + esc(d.mode) + " · " + d.total
+      + " câu · Xuất lúc " + fmtDateTime(d.exportedAt) + "</p></div>"
+      + '<div class="pdf-score"><div class="pdf-score-num">' + scoreText(d.score)
+      + '</div><div class="pdf-score-of">/ 10 điểm</div></div></div>'
+      + '<div class="pdf-summary">'
+      + '<span class="pdf-chip ok">Đúng <b>' + d.right + "</b></span>"
+      + '<span class="pdf-chip no">Sai <b>' + d.wrong + "</b></span>"
+      + '<span class="pdf-chip skip">Bỏ trống <b>' + d.blank + "</b></span>"
+      + '<span class="pdf-chip">Tổng <b>' + d.total + " câu</b></span>"
+      + '<span class="pdf-chip">Thời gian làm bài <b>' + fmtDuration(d.usedSec)
+      + "</b></span></div>";
+  } else {
+    head = '<div class="pdf-head-compact">'
+      + '<h1 class="pdf-title-sm">Trắc nghiệm thử <span class="thin">GDQPAN</span>'
+      + " — Kết quả bài làm</h1>"
+      + '<span class="pdf-meta-sm">Điểm <b>' + scoreText(d.score) + "/10</b> · Đúng "
+      + d.right + " · Sai " + d.wrong + " · Bỏ trống " + d.blank + "</span></div>";
+  }
+  page.innerHTML = '<div class="pdf-accent"></div>' + head
+    + '<table class="pdf-table"><colgroup>'
+    + '<col style="width:46px"><col style="width:96px"><col>'
+    + '<col style="width:252px"><col style="width:252px"><col style="width:104px">'
+    + "</colgroup><thead><tr><th>STT</th><th>Bài</th><th>Câu hỏi</th>"
+    + "<th>Bạn chọn</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead>"
+    + "<tbody></tbody></table>"
+    + '<div class="pdf-foot"><span>GDQPAN · ' + esc(d.scope) + " · " + esc(d.mode)
+    + '</span><span class="pdf-pageno"></span></div>';
+  return page;
+}
+
+/* chia câu vào từng trang theo chiều cao thật, không cắt ngang dòng bảng */
+function buildPdfPages(d, stage){
+  var pages = [];
+  var page = makePdfPage(d, true);
+  stage.appendChild(page);
+  pages.push(page);
+  var tbody = page.querySelector("tbody");
+  var table = page.querySelector("table");
+  d.rows.forEach(function(r){
+    var tr = document.createElement("tr");
+    if (r.stt % 2 === 0) tr.className = "zebra";
+    tr.innerHTML = pdfRowHTML(r);
+    tbody.appendChild(tr);
+    var bottom = table.getBoundingClientRect().bottom
+      - page.getBoundingClientRect().top;
+    if (bottom > 740 && tbody.rows.length > 1){
+      tbody.removeChild(tr);
+      page = makePdfPage(d, false);
+      stage.appendChild(page);
+      pages.push(page);
+      tbody = page.querySelector("tbody");
+      table = page.querySelector("table");
+      tbody.appendChild(tr);
+    }
+  });
+  pages.forEach(function(p, i){
+    p.querySelector(".pdf-pageno").textContent = "Trang " + (i + 1) + " / " + pages.length;
+  });
+  return pages;
+}
+
+async function exportPDF(){
   var d = collectExport();
+  if (!d || pdfBusy) return;
+  pdfBusy = true;
+  var btn = $("btn-export-pdf");
+  var btnHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = "Đang tạo PDF…";
+  var stage = null;
+  try {
+    await loadPdfLibs();
+    if (document.fonts && document.fonts.ready){
+      try {
+        await Promise.all([
+          document.fonts.load('400 13px "Be Vietnam Pro"'),
+          document.fonts.load('600 13px "Be Vietnam Pro"'),
+          document.fonts.load('700 13px "Be Vietnam Pro"'),
+          document.fonts.load('800 27px "Be Vietnam Pro"')
+        ]);
+        await document.fonts.ready;
+      } catch (e) { /* font hệ thống vẫn đủ dấu */ }
+    }
+    stage = document.createElement("div");
+    stage.id = "pdf-stage";
+    stage.setAttribute("aria-hidden", "true");
+    var banner = document.createElement("div");
+    banner.className = "pdf-banner";
+    banner.textContent = "Đang tạo PDF…";
+    stage.appendChild(banner);
+    document.body.appendChild(stage);
+    var pages = buildPdfPages(d, stage);
+    var scale = pages.length <= 20 ? 1.75 : (pages.length <= 45 ? 1.5 : 1.3);
+    var pdf = new window.jspdf.jsPDF({
+      orientation: "landscape", unit: "mm", format: "a4", compress: true
+    });
+    pdf.setProperties({
+      title: "Kết quả bài làm GDQPAN — " + scoreText(d.score) + "/10",
+      subject: d.scope + " · " + d.mode + " · " + d.total + " câu"
+    });
+    for (var i = 0; i < pages.length; i++){
+      banner.textContent = "Đang tạo PDF… trang " + (i + 1) + " / " + pages.length;
+      btn.textContent = "Đang tạo PDF… " + (i + 1) + "/" + pages.length;
+      var canvas = await window.html2canvas(pages[i], {
+        scale: scale, backgroundColor: "#ffffff", logging: false,
+        width: 1123, height: 794
+      });
+      if (i > 0) pdf.addPage("a4", "landscape");
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, 297, 210, "", "FAST");
+      canvas.width = 0; canvas.height = 0;
+    }
+    pdf.save("gdqpan-ket-qua-" + fileStamp(d.exportedAt) + ".pdf");
+    showToast("Đã tải file PDF bài làm (" + pages.length + " trang).");
+  } catch (e) {
+    showToast("Không tải được thư viện tạo PDF nên chưa xuất trực tiếp được. "
+      + "Đang mở bản in dự phòng — chọn “Lưu thành PDF” trong hộp thoại in.", 6500);
+    exportPDFPrint(d);
+  } finally {
+    if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.innerHTML = btnHTML;
+    pdfBusy = false;
+  }
+}
+
+/* dự phòng khi CDN lỗi: mở cửa sổ in như trước */
+function exportPDFPrint(d){
+  d = d || collectExport();
   if (!d) return;
   var inner = buildPrintInner(d);
   /* mở cửa sổ ngay trong thao tác bấm để tránh popup blocker */
