@@ -100,7 +100,7 @@
   /* ---------- meme đúng/sai ---------- */
   .meme-pop{position:fixed;z-index:46;pointer-events:none;
     right:calc(14px + env(safe-area-inset-right,0px));
-    bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     width:min(210px,46vw);background:#fff;border:2px solid var(--accent);
     border-radius:18px;padding:8px 8px 6px;box-shadow:0 16px 38px rgba(10,38,71,.30);
     transform-origin:85% 100%}
@@ -120,7 +120,7 @@
     from{opacity:1;transform:translateY(0) scale(1) rotate(-1.5deg)}
     to{opacity:0;transform:translateY(16px) scale(.8) rotate(2deg)}}
   @media (max-width:560px){
-    .meme-pop{width:min(168px,44vw);bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .meme-pop{width:min(168px,44vw);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .meme-pop .meme-text{font-size:14.5px}
   }
   @media (prefers-reduced-motion:reduce){.meme-pop.show,.meme-pop.hide{animation:none !important}}
@@ -159,6 +159,31 @@
   @media (prefers-reduced-motion:reduce){.music-btn .eq i,.music-hint{animation:none !important}}
   #music-audio{display:none}
   @media print{.music-btn,.music-hint,#music-audio{display:none !important}}
+  /* ---------- nút Instagram góc dưới phải ---------- */
+  .insta-btn{position:fixed;z-index:45;
+    right:calc(12px + env(safe-area-inset-right,0px));
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.97);border:1.5px solid var(--line);border-radius:14px;
+    color:var(--ink);text-decoration:none;font-size:15px;font-weight:800;line-height:1.35;
+    padding:10px 16px;box-shadow:0 8px 22px rgba(18,52,99,.18);
+    transition:border-color .15s,transform .15s}
+  .insta-btn svg{width:20px;height:20px;display:block;flex:none}
+  .insta-btn:hover{border-color:#c13584;transform:translateY(-1px)}
+  .insta-btn:active{transform:translateY(0)}
+  .insta-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  @media print{.insta-btn{display:none !important}}
+  /* màn hẹp: pill Phòng 620 nhường chỗ cho nút Insta, vẫn ở giữa phần còn lại */
+  @media (max-width:680px){
+    .page-footer{left:12px;right:calc(152px + env(safe-area-inset-right,0px));
+      transform:none;width:fit-content;max-width:calc(100vw - 164px);margin-inline:auto}
+  }
+  @media (max-width:560px){
+    .insta-btn{gap:7px;font-size:13.5px;padding:8px 12px;border-radius:12px;
+      bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .insta-btn svg{width:18px;height:18px}
+    .page-footer{right:calc(133px + env(safe-area-inset-right,0px));max-width:calc(100vw - 145px)}
+  }
   /* ---------- session ---------- */
   .hidden{display:none !important}
   .questionbar{position:sticky;top:0;z-index:20;background:rgba(238,243,250,.94);
@@ -603,6 +628,19 @@
 <div class="music-hint" id="music-hint" hidden>&#9834; Chạm bất kỳ đâu để bật tiếng</div>
 <audio id="music-audio" preload="auto" loop playsinline aria-hidden="true"></audio>
 <footer class="page-footer" id="page-footer">Phòng 620 chưa ai có người yêu =)))</footer>
+<a class="insta-btn" href="https://www.instagram.com/uuwsa__/" target="_blank" rel="noopener noreferrer"
+  aria-label="Instagram uuwsa__" title="Instagram: uuwsa__">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <defs><linearGradient id="insta-grad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/>
+      <stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/>
+    </linearGradient></defs>
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#insta-grad)"/>
+    <circle cx="12" cy="12" r="4.4" stroke="url(#insta-grad)"/>
+    <circle cx="17.4" cy="6.6" r="1.15" fill="url(#insta-grad)" stroke="none"/>
+  </svg>
+  <span>uuwsa__</span>
+</a>
 </div>
 
 <div id="print-sheet" aria-hidden="true"></div>
