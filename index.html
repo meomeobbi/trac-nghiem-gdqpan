@@ -160,6 +160,25 @@
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .actions .btn{min-height:50px;font-size:15px;flex:1;min-width:170px}
   .actions .btn-main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+  .exportbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;
+    padding-top:16px;border-top:1px dashed var(--line)}
+  .export-label{font-weight:700;font-size:14px;color:var(--muted)}
+  .export-btns{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+  .export-btns .btn{min-height:46px;flex:1;min-width:0;font-size:14.5px;white-space:nowrap}
+  @media (max-width:560px){
+    .exportbar{flex-direction:column;align-items:stretch}
+    .export-btns .btn{padding:10px 6px}
+  }
+  .btn-export .fmt{font-weight:800}
+  #btn-export-pdf{border-color:#e8b08a;background:var(--amber-soft);color:var(--amber)}
+  #btn-export-pdf:hover{border-color:var(--orange)}
+  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:60;max-width:min(92vw,520px);
+    background:#12233a;color:#fff;font-weight:600;font-size:14px;line-height:1.45;
+    padding:12px 18px;border-radius:12px;box-shadow:0 16px 38px rgba(14,32,58,.35);
+    opacity:0;pointer-events:none;transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);
+    text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
   table.breakdown{width:100%;border-collapse:collapse;font-size:14.5px}
   table.breakdown th,table.breakdown td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -463,6 +482,34 @@
     body::before,body::after{display:none}
   }
 
+  /* ---------- bản in sạch (xuất PDF / Ctrl+P ở màn kết quả) ---------- */
+  #print-sheet{display:none}
+  .ps-title{font-size:20px;font-weight:800;margin:0 0 4px;color:#12233a}
+  .ps-meta{color:#46586e;font-size:12.5px;margin:0 0 12px}
+  .ps-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .ps-summary span{border:1px solid #d5e0ee;border-radius:8px;padding:6px 12px;font-size:13px;color:#46586e}
+  .ps-summary b{color:#12233a}
+  .ps-summary .ps-score{background:#e3edfb;border-color:#0a4d9e;color:#0a4d9e;font-weight:700}
+  .ps-summary .ps-score b{color:#0a4d9e;font-size:15px}
+  table.ps-table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.45;color:#12233a}
+  table.ps-table th,table.ps-table td{border:1px solid #c9d6e8;padding:6px 7px;vertical-align:top;text-align:left;word-wrap:break-word}
+  table.ps-table th{background:#e3edfb;color:#0a4d9e;font-size:11px}
+  table.ps-table tr{page-break-inside:avoid}
+  .ps-src{white-space:nowrap;font-weight:700}
+  .ps-src small{display:block;font-weight:500;color:#46586e}
+  .ps-letter{font-weight:800}
+  .ps-blank{color:#c2410c;font-style:italic}
+  .ps-ok{color:#146c3c;font-weight:800;white-space:nowrap}
+  .ps-no{color:#b3261e;font-weight:800;white-space:nowrap}
+  .ps-skip{color:#c2410c;font-weight:800;white-space:nowrap}
+  @media print{
+    @page{size:A4 landscape;margin:11mm}
+    body{background:#fff !important}
+    body::before,body::after{display:none !important}
+    .wrap,.overlay,.toast{display:none !important}
+    #print-sheet{display:block !important}
+  }
+
 </style>
 </head>
 <body>
@@ -573,6 +620,14 @@
         <button type="button" class="btn" id="btn-again">Làm lại đề này</button>
         <button type="button" class="btn" id="btn-new">Chọn đề mới</button>
       </div>
+      <div class="exportbar">
+        <span class="export-label">Xuất bài làm:</span>
+        <div class="export-btns">
+          <button type="button" class="btn btn-export" id="btn-export-pdf" aria-label="Xuất bài làm thành PDF qua cửa sổ in">Xuất <span class="fmt">PDF</span></button>
+          <button type="button" class="btn btn-export" id="btn-export-txt" aria-label="Tải bài làm dạng file văn bản TXT">Xuất <span class="fmt">TXT</span></button>
+          <button type="button" class="btn btn-export" id="btn-export-csv" aria-label="Tải bài làm dạng bảng CSV mở bằng Excel">Xuất <span class="fmt">CSV</span></button>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -596,6 +651,9 @@
     </div>
   </section>
 </div>
+
+<div id="print-sheet" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ============ MODAL ============ -->
 <div class="overlay hidden" id="overlay">
@@ -731,6 +789,7 @@ function makeItems(rawList){
 
 function startQuiz(rawList, mode, scope, countSel){
   stopTimer();
+  $("print-sheet").innerHTML = "";
   quiz = {
     items: makeItems(rawList),
     idx: 0, mode: mode, scope: scope, countSel: countSel,
@@ -928,6 +987,8 @@ function finishQuiz(auto){
   var total = items.length;
   var score = total ? Math.round(right / total * 100) / 10 : 0;
   var usedSec = Math.round((Date.now() - quiz.startedAt) / 1000);
+  quiz.resultInfo = { right:right, wrong:wrong, blank:blank, total:total,
+    score:score, usedSec:usedSec, finishedAt:Date.now() };
 
   $("result-pill").textContent = scopeLabel(quiz.scope) + " · "
     + (quiz.mode === "exam" ? "Thi thử" : "Luyện tập") + " · " + total + " câu";
@@ -970,6 +1031,8 @@ function finishQuiz(auto){
     : "Làm lại " + wrongCount + " câu sai / bỏ trống";
 
   renderReview("all");
+  var exportData = collectExport();
+  if (exportData) $("print-sheet").innerHTML = buildPrintInner(exportData);
   document.querySelectorAll("#review-filter .chip").forEach(function(c){
     c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all");
   });
@@ -1033,6 +1096,215 @@ function renderReview(filter){
       + '<div class="r-opts">' + opts + '</div></div>';
   }).join("");
   $("review-list").innerHTML = html || '<p style="color:var(--muted)">Không có câu nào trong nhóm này.</p>';
+}
+
+/* ---------------- xuất bài làm PDF / TXT / CSV (chỉ ở màn kết quả) ---------------- */
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtDuration(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h > 0 ? h + ":" + pad2(m) + ":" + pad2(s) : pad2(m) + ":" + pad2(s);
+}
+function fmtDateTime(d){
+  return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear()
+    + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+}
+function fileStamp(d){
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate())
+    + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+}
+function scoreText(score){ return score.toFixed(1).replace(".", ","); }
+
+function collectExport(){
+  if (!quiz || !quiz.finished) return null;
+  var right = 0, wrong = 0, blank = 0;
+  var rows = quiz.items.map(function(it, qi){
+    var correctIdx = it.opts.findIndex(function(o){ return o.correct; });
+    var isBlank = it.chosen < 0;
+    var isRight = !isBlank && it.opts[it.chosen].correct;
+    if (isBlank) blank++; else if (isRight) right++; else wrong++;
+    return {
+      stt: qi + 1,
+      source: it.hp + "-" + it.lesson,
+      hp: it.hp, lesson: it.lesson, num: it.num, q: it.q,
+      chosenLetter: isBlank ? "" : LETTERS[it.chosen],
+      chosenText: isBlank ? "" : it.opts[it.chosen].text,
+      correctLetter: LETTERS[correctIdx],
+      correctText: it.opts[correctIdx].text,
+      result: isBlank ? "Bỏ trống" : (isRight ? "Đúng" : "Sai")
+    };
+  });
+  var info = quiz.resultInfo || {};
+  var total = rows.length;
+  return {
+    rows: rows, right: right, wrong: wrong, blank: blank, total: total,
+    score: (typeof info.score === "number") ? info.score
+      : (total ? Math.round(right / total * 100) / 10 : 0),
+    usedSec: (typeof info.usedSec === "number") ? info.usedSec
+      : Math.round((Date.now() - quiz.startedAt) / 1000),
+    scope: scopeLabel(quiz.scope),
+    mode: quiz.mode === "exam" ? "Thi thử" : "Luyện tập",
+    exportedAt: new Date()
+  };
+}
+
+var toastTimer = null;
+function showToast(msg, ms){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 3200);
+}
+
+function downloadFile(filename, content, mime){
+  var blob = new Blob([content], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+
+function exportTXT(){
+  var d = collectExport();
+  if (!d) return;
+  var lines = [];
+  lines.push("TRẮC NGHIỆM THỬ GDQPAN — KẾT QUẢ BÀI LÀM");
+  lines.push("Phạm vi: " + d.scope + " · Chế độ: " + d.mode + " · Tổng số câu: " + d.total);
+  lines.push("Xuất lúc: " + fmtDateTime(d.exportedAt));
+  lines.push("");
+  lines.push("Điểm: " + scoreText(d.score) + "/10");
+  lines.push("Đúng: " + d.right + " · Sai: " + d.wrong + " · Bỏ trống: " + d.blank);
+  lines.push("Thời gian làm bài: " + fmtDuration(d.usedSec));
+  lines.push("");
+  lines.push("------------------------------------------------------------");
+  d.rows.forEach(function(r){
+    lines.push("");
+    lines.push("Câu " + r.stt + " [" + r.source + " · Câu gốc " + r.num + "] — " + r.result);
+    lines.push(r.q);
+    lines.push("Bạn chọn: " + (r.chosenLetter ? r.chosenLetter + ". " + r.chosenText : "Bỏ trống"));
+    lines.push("Đáp án đúng: " + r.correctLetter + ". " + r.correctText);
+  });
+  lines.push("");
+  downloadFile("gdqpan-ket-qua-" + fileStamp(d.exportedAt) + ".txt",
+    "\uFEFF" + lines.join("\r\n"), "text/plain;charset=utf-8");
+  showToast("Đã xuất file TXT bài làm.");
+}
+
+function csvCell(v){
+  return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+}
+function exportCSV(){
+  var d = collectExport();
+  if (!d) return;
+  var out = [];
+  out.push([csvCell("Trắc nghiệm thử GDQPAN — Kết quả bài làm")].join(","));
+  out.push([csvCell("Phạm vi"), csvCell(d.scope)].join(","));
+  out.push([csvCell("Chế độ"), csvCell(d.mode)].join(","));
+  out.push([csvCell("Xuất lúc"), csvCell(fmtDateTime(d.exportedAt))].join(","));
+  out.push([csvCell("Điểm"), csvCell(scoreText(d.score) + "/10")].join(","));
+  out.push([csvCell("Đúng"), csvCell(d.right)].join(","));
+  out.push([csvCell("Sai"), csvCell(d.wrong)].join(","));
+  out.push([csvCell("Bỏ trống"), csvCell(d.blank)].join(","));
+  out.push([csvCell("Tổng số câu"), csvCell(d.total)].join(","));
+  out.push([csvCell("Thời gian làm bài"), csvCell(fmtDuration(d.usedSec))].join(","));
+  out.push("");
+  out.push(["STT", "Học phần/Bài", "Câu gốc", "Nội dung câu hỏi",
+    "Đáp án bạn chọn", "Nội dung đáp án bạn chọn",
+    "Đáp án đúng", "Nội dung đáp án đúng", "Kết quả"].map(csvCell).join(","));
+  d.rows.forEach(function(r){
+    out.push([
+      r.stt, r.source, r.num, r.q,
+      r.chosenLetter || "Bỏ trống", r.chosenText,
+      r.correctLetter, r.correctText, r.result
+    ].map(csvCell).join(","));
+  });
+  downloadFile("gdqpan-ket-qua-" + fileStamp(d.exportedAt) + ".csv",
+    "\uFEFF" + out.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+  showToast("Đã xuất file CSV bài làm.");
+}
+
+function buildPrintInner(d){
+  var body = d.rows.map(function(r){
+    var chosen = r.chosenLetter
+      ? '<span class="ps-letter">' + r.chosenLetter + ".</span> " + esc(r.chosenText)
+      : '<span class="ps-blank">Bỏ trống</span>';
+    var cls = r.result === "Đúng" ? "ps-ok" : (r.result === "Sai" ? "ps-no" : "ps-skip");
+    return "<tr><td>" + r.stt + '</td><td class="ps-src">' + esc(r.source)
+      + "<small>Câu gốc " + r.num + "</small></td><td>" + esc(r.q) + "</td><td>" + chosen
+      + '</td><td><span class="ps-letter">' + r.correctLetter + ".</span> " + esc(r.correctText)
+      + '</td><td class="' + cls + '">' + r.result + "</td></tr>";
+  }).join("");
+  return '<h1 class="ps-title">Trắc nghiệm thử GDQPAN — Kết quả bài làm</h1>'
+    + '<p class="ps-meta">' + esc(d.scope) + " · " + esc(d.mode) + " · " + d.total
+    + " câu · Xuất lúc " + fmtDateTime(d.exportedAt) + "</p>"
+    + '<div class="ps-summary">'
+    + '<span class="ps-score">Điểm <b>' + scoreText(d.score) + "/10</b></span>"
+    + "<span>Đúng <b>" + d.right + "</b></span>"
+    + "<span>Sai <b>" + d.wrong + "</b></span>"
+    + "<span>Bỏ trống <b>" + d.blank + "</b></span>"
+    + "<span>Thời gian <b>" + fmtDuration(d.usedSec) + "</b></span>"
+    + "</div>"
+    + '<table class="ps-table"><thead><tr><th>STT</th><th>Bài</th><th>Câu hỏi</th>'
+    + "<th>Bạn chọn</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead><tbody>"
+    + body + "</tbody></table>";
+}
+
+var PRINT_CSS =
+  "@page{size:A4 landscape;margin:11mm}"
+  + "body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;"
+  + "margin:24px;color:#12233a;line-height:1.5}"
+  + ".ps-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}"
+  + ".ps-toolbar button{background:#0a4d9e;color:#fff;border:none;font:inherit;font-weight:700;"
+  + "padding:11px 22px;border-radius:10px;cursor:pointer}"
+  + ".ps-toolbar span{color:#46586e;font-size:13.5px}"
+  + ".ps-title{font-size:20px;font-weight:800;margin:0 0 4px}"
+  + ".ps-meta{color:#46586e;font-size:12.5px;margin:0 0 12px}"
+  + ".ps-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}"
+  + ".ps-summary span{border:1px solid #d5e0ee;border-radius:8px;padding:6px 12px;font-size:13px;color:#46586e}"
+  + ".ps-summary b{color:#12233a}"
+  + ".ps-summary .ps-score{background:#e3edfb;border-color:#0a4d9e;color:#0a4d9e;font-weight:700}"
+  + ".ps-summary .ps-score b{color:#0a4d9e;font-size:15px}"
+  + "table.ps-table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.45}"
+  + "table.ps-table th,table.ps-table td{border:1px solid #c9d6e8;padding:6px 7px;vertical-align:top;text-align:left;word-wrap:break-word}"
+  + "table.ps-table th{background:#e3edfb;color:#0a4d9e;font-size:11px}"
+  + "table.ps-table tr{page-break-inside:avoid}"
+  + ".ps-src{white-space:nowrap;font-weight:700}"
+  + ".ps-src small{display:block;font-weight:500;color:#46586e}"
+  + ".ps-letter{font-weight:800}"
+  + ".ps-blank{color:#c2410c;font-style:italic}"
+  + ".ps-ok{color:#146c3c;font-weight:800;white-space:nowrap}"
+  + ".ps-no{color:#b3261e;font-weight:800;white-space:nowrap}"
+  + ".ps-skip{color:#c2410c;font-weight:800;white-space:nowrap}"
+  + "@media print{body{margin:0}.ps-toolbar{display:none}}";
+
+function exportPDF(){
+  var d = collectExport();
+  if (!d) return;
+  var inner = buildPrintInner(d);
+  /* mở cửa sổ ngay trong thao tác bấm để tránh popup blocker */
+  var w = window.open("", "_blank");
+  if (!w){
+    $("print-sheet").innerHTML = inner;
+    showToast("Trình duyệt đã chặn cửa sổ in. Hãy cho phép popup rồi bấm Xuất PDF lại, "
+      + "hoặc dùng chức năng In của trình duyệt và chọn Lưu thành PDF — bản in sạch đã sẵn sàng.", 6500);
+    return;
+  }
+  w.document.open();
+  w.document.write("<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\">"
+    + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    + "<title>Kết quả bài làm GDQPAN — " + scoreText(d.score) + "/10</title>"
+    + "<style>" + PRINT_CSS + "</style></head><body>"
+    + '<div class="ps-toolbar"><button type="button" onclick="window.print()">In / Lưu PDF</button>'
+    + "<span>Trong hộp thoại in, chọn máy in là “Lưu thành PDF” (Save as PDF).</span></div>"
+    + inner + "</body></html>");
+  w.document.close();
+  w.focus();
+  setTimeout(function(){ try { w.print(); } catch (e) { /* người dùng bấm nút In trong cửa sổ */ } }, 450);
 }
 
 /* ---------------- modal xác nhận ---------------- */
@@ -1106,8 +1378,13 @@ $("btn-again").addEventListener("click", function(){
 });
 
 $("btn-new").addEventListener("click", function(){
-  quiz = null; buildSetup(); showScreen("setup"); window.scrollTo(0,0);
+  quiz = null; $("print-sheet").innerHTML = "";
+  buildSetup(); showScreen("setup"); window.scrollTo(0,0);
 });
+
+$("btn-export-pdf").addEventListener("click", exportPDF);
+$("btn-export-txt").addEventListener("click", exportTXT);
+$("btn-export-csv").addEventListener("click", exportCSV);
 
 document.querySelectorAll("#review-filter .chip").forEach(function(c){
   c.addEventListener("click", function(){
