@@ -92,21 +92,6 @@
     .page-footer{font-size:13.5px;padding:9px 16px;border-radius:22px;
       bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
-  /* chữ ký hb — nét vẽ tay, cố định góc dưới phải, không chặn bấm */
-  .hb-signature{position:fixed;right:20px;z-index:41;pointer-events:none;
-    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    width:86px;line-height:0;transform:rotate(-2deg);opacity:.96;
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 6px rgba(10,77,158,.28))}
-  .hb-signature svg{width:100%;height:auto;display:block}
-  @media (max-width:560px){
-    /* thu nhỏ và nâng lên trên pill Phòng 620 ở giữa để không đè nhau */
-    .hb-signature{width:58px;right:12px;
-      bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  }
-  @media (max-width:360px){
-    .hb-signature{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  }
-
   /* ---------- session ---------- */
   .hidden{display:none !important}
   .questionbar{position:sticky;top:0;z-index:20;background:rgba(238,243,250,.94);
@@ -537,25 +522,7 @@
     </div>
   </section>
 
-  <footer class="page-footer" id="page-footer">Phòng 620 có Khoa chưa có người yêu =)))</footer>
-
-  <div class="hb-signature" role="img" aria-label="Chữ ký hb">
-    <svg viewBox="0 0 114 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="hb-grad" x1="0" y1="0" x2="1" y2="0.25">
-          <stop offset="0" stop-color="#0a4d9e"/>
-          <stop offset="0.55" stop-color="#0d63c9"/>
-          <stop offset="1" stop-color="#e85d10"/>
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#hb-grad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M13 60 C19 43 25 21 28.5 11.5 C30.5 5 36 6.5 34.5 15 C33 27 25 46 21 60 C25 48 33 38 41 38 C49 38 51 46 49 60"/>
-        <path d="M49 60 C55 43 63 19 67 10.5 C69 4.5 75 6 74 15 C72.5 29 64 47 59.5 59 C65 48 77 42 84 46 C91 50 89 60 80 62 C72 64 63.5 62 59.5 59"/>
-        <path d="M7 66.5 C34 71.5 78 70 103 57.5" stroke-width="2.6"/>
-      </g>
-      <circle cx="107" cy="55.5" r="2.7" fill="#e85d10"/>
-    </svg>
-  </div>
+  <footer class="page-footer" id="page-footer">Phòng 620 chưa ai có người yêu =)))</footer>
 </div>
 
 <div id="print-sheet" aria-hidden="true"></div>
