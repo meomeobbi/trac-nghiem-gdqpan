@@ -81,6 +81,8 @@
   .tips{color:var(--muted);font-size:13.5px;margin:16px 2px 0}
   kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
     padding:0 6px;font-family:inherit;font-size:12.5px;font-weight:600}
+  .page-footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;
+    font-weight:500;overflow-wrap:break-word}
 
   /* ---------- quiz ---------- */
   .hidden{display:none !important}
@@ -637,6 +639,8 @@
       <div id="review-list"></div>
     </div>
   </section>
+
+  <footer class="page-footer" id="page-footer">Phòng 620 có Khoa chưa có người yêu =)))</footer>
 </div>
 
 <div id="print-sheet" aria-hidden="true"></div>
@@ -785,6 +789,7 @@ function showScreen(name){
   ["setup","quiz","result"].forEach(function(s){
     $("screen-" + s).classList.toggle("hidden", s !== name);
   });
+  $("page-footer").classList.toggle("hidden", name === "quiz");
   var el = $("screen-" + name);
   el.classList.remove("screen-enter"); void el.offsetWidth; el.classList.add("screen-enter");
 }
