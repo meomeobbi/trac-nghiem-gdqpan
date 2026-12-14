@@ -30,7 +30,7 @@
     line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 44px}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 96px}
   button{font:inherit;cursor:pointer;color:inherit}
   button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
@@ -81,8 +81,17 @@
   .tips{color:var(--muted);font-size:13.5px;margin:16px 2px 0}
   kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
     padding:0 6px;font-family:inherit;font-size:12.5px;font-weight:600}
-  .page-footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;
-    font-weight:500;overflow-wrap:break-word}
+  .page-footer{position:fixed;left:50%;z-index:40;pointer-events:none;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%);max-width:calc(100vw - 24px);text-align:center;
+    background:linear-gradient(90deg,#0a4d9e,#0d63c9 55%,#e85d10 135%);color:#fff;
+    font-size:15px;font-weight:800;line-height:1.35;padding:10px 20px;border-radius:999px;
+    box-shadow:0 8px 22px rgba(10,77,158,.38),0 3px 10px rgba(232,93,16,.28);
+    overflow-wrap:break-word}
+  @media (max-width:560px){
+    .page-footer{font-size:13.5px;padding:9px 16px;border-radius:22px;
+      bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
 
   /* ---------- quiz ---------- */
   .hidden{display:none !important}
@@ -174,7 +183,7 @@
   .btn-export .fmt{font-weight:800}
   #btn-export-pdf{border-color:#e8b08a;background:var(--amber-soft);color:var(--amber)}
   #btn-export-pdf:hover{border-color:var(--orange)}
-  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  .toast{position:fixed;left:50%;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,16px);z-index:60;max-width:min(92vw,520px);
     background:#12233a;color:#fff;font-weight:600;font-size:14px;line-height:1.45;
     padding:12px 18px;border-radius:12px;box-shadow:0 16px 38px rgba(14,32,58,.35);
@@ -725,7 +734,6 @@ function showScreen(name){
   ["setup","quiz","result"].forEach(function(s){
     $("screen-" + s).classList.toggle("hidden", s !== name);
   });
-  $("page-footer").classList.toggle("hidden", name === "quiz");
   var el = $("screen-" + name);
   el.classList.remove("screen-enter"); void el.offsetWidth; el.classList.add("screen-enter");
 }
