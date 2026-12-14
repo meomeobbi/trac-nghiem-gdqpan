@@ -163,15 +163,15 @@
   .insta-btn{position:fixed;z-index:45;
     right:calc(12px + env(safe-area-inset-right,0px));
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    display:inline-flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;gap:6px;
     background:radial-gradient(circle farthest-corner at 32% 100%,
       #feda75 0%,#fa7e1e 28%,#d62976 58%,#962fbf 82%,#4f5bd5 100%);
-    border:1.5px solid transparent;border-radius:14px;
+    border:1.5px solid transparent;border-radius:10px;
     color:#fff;text-shadow:0 1px 2px rgba(120,20,60,.4);
-    text-decoration:none;font-size:15px;font-weight:800;line-height:1.35;
-    padding:10px 16px;box-shadow:0 8px 22px rgba(214,41,118,.35);
+    text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.35;
+    padding:7px 11px;box-shadow:0 6px 16px rgba(214,41,118,.35);
     transition:filter .15s,transform .15s}
-  .insta-btn svg{width:20px;height:20px;display:block;flex:none;
+  .insta-btn svg{width:15px;height:15px;display:block;flex:none;
     filter:drop-shadow(0 1px 2px rgba(120,20,60,.4))}
   .insta-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
   .insta-btn:active{transform:translateY(0)}
@@ -179,14 +179,14 @@
   @media print{.insta-btn{display:none !important}}
   /* màn hẹp: pill Phòng 620 nhường chỗ cho nút Insta, vẫn ở giữa phần còn lại */
   @media (max-width:680px){
-    .page-footer{left:12px;right:calc(152px + env(safe-area-inset-right,0px));
-      transform:none;width:fit-content;max-width:calc(100vw - 164px);margin-inline:auto}
+    .page-footer{left:12px;right:calc(118px + env(safe-area-inset-right,0px));
+      transform:none;width:fit-content;max-width:calc(100vw - 130px);margin-inline:auto}
   }
   @media (max-width:560px){
-    .insta-btn{gap:7px;font-size:13.5px;padding:8px 12px;border-radius:12px;
+    .insta-btn{gap:5px;font-size:11px;padding:6px 9px;border-radius:9px;
       bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .insta-btn svg{width:18px;height:18px}
-    .page-footer{right:calc(133px + env(safe-area-inset-right,0px));max-width:calc(100vw - 145px)}
+    .insta-btn svg{width:14px;height:14px}
+    .page-footer{right:calc(108px + env(safe-area-inset-right,0px));max-width:calc(100vw - 120px)}
   }
   /* ---------- session ---------- */
   .hidden{display:none !important}
