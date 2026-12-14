@@ -222,12 +222,12 @@
       radial-gradient(42vmax 42vmax at 18% 22%,rgba(13,99,201,.20),transparent 62%),
       radial-gradient(36vmax 36vmax at 84% 14%,rgba(232,93,16,.14),transparent 60%),
       radial-gradient(48vmax 48vmax at 72% 86%,rgba(31,157,85,.10),transparent 64%);
-    animation:meshA 34s var(--ease-soft) infinite alternate}
+    animation:meshA 48s var(--ease-soft) infinite alternate}
   body::after{
     background:
       radial-gradient(30vmax 30vmax at 88% 68%,rgba(10,77,158,.16),transparent 62%),
       radial-gradient(26vmax 26vmax at 8% 88%,rgba(255,183,77,.16),transparent 60%);
-    animation:meshB 44s var(--ease-soft) infinite alternate}
+    animation:meshB 62s var(--ease-soft) infinite alternate}
   @keyframes meshA{from{transform:translate3d(-2.5%,-1.5%,0) rotate(0deg) scale(1)}
     50%{transform:translate3d(2%,2.5%,0) rotate(4deg) scale(1.06)}
     to{transform:translate3d(3.5%,-2%,0) rotate(-3deg) scale(1.03)}}
@@ -238,33 +238,33 @@
   /* screen + card entrance, staggered */
   @keyframes riseIn{0%{opacity:0;transform:translateY(26px) scale(.985);filter:blur(5px)}
     60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-  .screen-enter > *{animation:riseIn .72s var(--ease-expo) both}
-  .screen-enter > *:nth-child(2){animation-delay:.09s}
-  .screen-enter > *:nth-child(3){animation-delay:.18s}
-  .screen-enter > *:nth-child(4){animation-delay:.27s}
-  .screen-enter > *:nth-child(5){animation-delay:.36s}
+  .screen-enter > *{animation:riseIn 1.01s var(--ease-expo) both}
+  .screen-enter > *:nth-child(2){animation-delay:.13s}
+  .screen-enter > *:nth-child(3){animation-delay:.25s}
+  .screen-enter > *:nth-child(4){animation-delay:.38s}
+  .screen-enter > *:nth-child(5){animation-delay:.5s}
   @keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
-  #screen-setup.screen-enter .chip{animation:chipIn .55s var(--ease-spring) both;animation-delay:min(calc(var(--i,0)*22ms + 160ms),560ms)}
+  #screen-setup.screen-enter .chip{animation:chipIn .77s var(--ease-spring) both;animation-delay:min(calc(var(--i,0)*31ms + 224ms),784ms)}
   .pill{box-shadow:0 6px 16px rgba(194,65,12,.28)}
 
   /* generic interactive physics */
   .chip,.mode,.btn,.btn-primary,.qnum{position:relative;overflow:hidden;isolation:isolate;
-    transition:transform .38s var(--ease-spring),box-shadow .38s var(--ease-out),
-    border-color .25s ease,background-color .25s ease,color .25s ease}
+    transition:transform .53s var(--ease-spring),box-shadow .53s var(--ease-out),
+    border-color .35s ease,background-color .35s ease,color .35s ease}
   .chip::after,.btn::after,.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 68%);
-    transform:translateX(-130%) skewX(-16deg);transition:transform .75s var(--ease-out)}
+    transform:translateX(-130%) skewX(-16deg);transition:transform 1.05s var(--ease-out)}
   .chip[aria-pressed="true"]{background:linear-gradient(120deg,#0a4d9e,#0d63c9 55%,#0a4d9e);background-size:200% 100%;
-    box-shadow:0 8px 20px rgba(10,77,158,.32),inset 0 1px 0 rgba(255,255,255,.35);animation:chipPick .45s var(--ease-spring) both}
+    box-shadow:0 8px 20px rgba(10,77,158,.32),inset 0 1px 0 rgba(255,255,255,.35);animation:chipPick .63s var(--ease-spring) both}
   @keyframes chipPick{0%{transform:scale(.93)}55%{transform:scale(1.045)}78%{transform:scale(.99)}100%{transform:scale(1)}}
-  .mode{transition:transform .45s var(--ease-spring),box-shadow .45s var(--ease-out),border-color .3s ease,background-color .3s ease}
-  .mode .dot::after{transform:scale(0);transition:transform .5s var(--ease-spring)}
+  .mode{transition:transform .63s var(--ease-spring),box-shadow .63s var(--ease-out),border-color .42s ease,background-color .42s ease}
+  .mode .dot::after{transform:scale(0);transition:transform .7s var(--ease-spring)}
   .mode[aria-pressed="true"] .dot::after{transform:scale(1)}
   .mode[aria-pressed="true"]{box-shadow:0 12px 28px rgba(10,77,158,.16),inset 0 0 0 1px rgba(10,77,158,.25)}
   .btn-primary{background:linear-gradient(110deg,#0a4d9e,#0d63c9 45%,#1280e8 70%,#0a4d9e);background-size:220% 100%;
-    transition:transform .45s var(--ease-spring),box-shadow .45s var(--ease-out),background-position .8s var(--ease-out)}
+    transition:transform .63s var(--ease-spring),box-shadow .63s var(--ease-out),background-position 1.12s var(--ease-out)}
   .btn-submit{background:linear-gradient(110deg,#e85d10,#c2410c 55%,#e85d10);background-size:220% 100%;
-    transition:transform .45s var(--ease-spring),box-shadow .45s var(--ease-out),background-position .8s var(--ease-out)}
+    transition:transform .63s var(--ease-spring),box-shadow .63s var(--ease-out),background-position 1.12s var(--ease-out)}
   @media (hover:hover){
     .chip:hover,.btn:hover:not(:disabled),.qnum:hover{transform:translateY(-2px);
       box-shadow:0 10px 22px rgba(18,52,99,.16),0 2px 6px rgba(18,52,99,.10)}
@@ -282,21 +282,21 @@
   .qpos-num{display:inline-block;min-width:1.1em;text-align:center}
   @keyframes rollNext{0%{opacity:0;transform:translateY(70%) scale(.8);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
   @keyframes rollPrev{0%{opacity:0;transform:translateY(-70%) scale(.8);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
-  .qpos-num.roll-next{animation:rollNext .5s var(--ease-expo) both}
-  .qpos-num.roll-prev{animation:rollPrev .5s var(--ease-expo) both}
+  .qpos-num.roll-next{animation:rollNext .7s var(--ease-expo) both}
+  .qpos-num.roll-prev{animation:rollPrev .7s var(--ease-expo) both}
   @keyframes countPop{0%{transform:scale(1)}40%{transform:scale(1.16);color:var(--accent)}100%{transform:scale(1)}}
   .answered{display:inline-block}
-  .answered.count-pop{animation:countPop .5s var(--ease-spring) both}
-  .timer{transition:color .3s ease,border-color .3s ease,background-color .3s ease}
+  .answered.count-pop{animation:countPop .7s var(--ease-spring) both}
+  .timer{transition:color .42s ease,border-color .42s ease,background-color .42s ease}
   @keyframes timerRing{0%{box-shadow:0 0 0 0 rgba(214,69,61,.45)}100%{box-shadow:0 0 0 12px rgba(214,69,61,0)}}
-  .timer.low{animation:timerRing 1.1s var(--ease-out) infinite}
+  .timer.low{animation:timerRing 1.54s var(--ease-out) infinite}
   .progress{height:9px}
   .progress > div{position:relative;overflow:hidden;width:0;
-    transition:width .85s var(--ease-expo);
+    transition:width 1.19s var(--ease-expo);
     box-shadow:0 0 12px rgba(13,99,201,.45)}
   .progress > div::after{content:"";position:absolute;inset:0;
     background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.65) 50%,transparent 75%);
-    transform:translateX(-110%);animation:progressSheen 2.1s var(--ease-soft) infinite}
+    transform:translateX(-110%);animation:progressSheen 2.94s var(--ease-soft) infinite}
   @keyframes progressSheen{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
 
   /* question card 3D transition */
@@ -310,28 +310,28 @@
     55%{opacity:1;filter:blur(0)}
     78%{transform:translateX(5px) rotateY(-.7deg) scale(1.002)}
     100%{opacity:1;transform:none;filter:none}}
-  .q-enter-next{animation:qNext .62s var(--ease-expo) both;transform-origin:88% 50%}
-  .q-enter-prev{animation:qPrev .62s var(--ease-expo) both;transform-origin:12% 50%}
+  .q-enter-next{animation:qNext .87s var(--ease-expo) both;transform-origin:88% 50%}
+  .q-enter-prev{animation:qPrev .87s var(--ease-expo) both;transform-origin:12% 50%}
   @keyframes tagIn{from{opacity:0;transform:translateY(-8px) scale(.9)}to{opacity:1;transform:none}}
-  .q-enter-next .qtag,.q-enter-prev .qtag{animation:tagIn .5s var(--ease-spring) .1s both}
+  .q-enter-next .qtag,.q-enter-prev .qtag{animation:tagIn .7s var(--ease-spring) .14s both}
   @keyframes qTextIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-  .q-enter-next .qtext,.q-enter-prev .qtext{animation:qTextIn .58s var(--ease-expo) .07s both}
+  .q-enter-next .qtext,.q-enter-prev .qtext{animation:qTextIn .81s var(--ease-expo) .1s both}
 
   /* options */
   .opt{position:relative;overflow:hidden;isolation:isolate;--mx:50%;--my:50%;
-    transition:transform .42s var(--ease-spring),box-shadow .42s var(--ease-out),
-    border-color .28s ease,background-color .28s ease,opacity .35s ease}
+    transition:transform .59s var(--ease-spring),box-shadow .59s var(--ease-out),
+    border-color .39s ease,background-color .39s ease,opacity .49s ease}
   .opt > *{position:relative;z-index:2}
   .opt::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-    transform:translateX(-135%) skewX(-18deg);transition:transform .8s var(--ease-out)}
+    transform:translateX(-135%) skewX(-18deg);transition:transform 1.12s var(--ease-out)}
   .opt::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
     background:radial-gradient(340px circle at var(--mx) var(--my),rgba(13,99,201,.16),transparent 65%);
-    transition:opacity .35s ease}
+    transition:opacity .49s ease}
   @keyframes optIn{0%{opacity:0;transform:translateY(20px) scale(.975);filter:blur(5px)}
     60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-  .opts.stagger .opt{animation:optIn .6s var(--ease-expo) both;animation-delay:calc(120ms + var(--i,0)*75ms)}
-  .opt .letter{transition:transform .45s var(--ease-spring),background-color .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease}
+  .opts.stagger .opt{animation:optIn .84s var(--ease-expo) both;animation-delay:calc(168ms + var(--i,0)*105ms)}
+  .opt .letter{transition:transform .63s var(--ease-spring),background-color .42s ease,border-color .42s ease,color .42s ease,box-shadow .42s ease}
   .opt .mark{display:inline-flex;align-items:center}
   .mark-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
   .mark-svg path{stroke-dasharray:26;stroke-dashoffset:0}
@@ -348,12 +348,12 @@
     background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box,
       linear-gradient(115deg,var(--accent),var(--orange),#1280e8,var(--accent)) border-box;
     background-size:100% 100%,300% 100%;
-    animation:borderFlow 3.2s linear infinite;
+    animation:borderFlow 4.48s linear infinite;
     box-shadow:0 0 0 3px rgba(10,77,158,.18),0 14px 30px rgba(10,77,158,.20)}
   @keyframes borderFlow{from{background-position:0 0,0% 0}to{background-position:0 0,300% 0}}
   .opt.chosen .letter{transform:scale(1.1);box-shadow:0 6px 16px rgba(10,77,158,.38)}
   .ripple{position:absolute;z-index:1;border-radius:50%;pointer-events:none;
-    transform:translate(-50%,-50%) scale(0);animation:rippleGo .78s var(--ease-out) forwards}
+    transform:translate(-50%,-50%) scale(0);animation:rippleGo 1.09s var(--ease-out) forwards}
   .ripple-pick{background:radial-gradient(circle,rgba(13,99,201,.34) 0%,rgba(13,99,201,.12) 45%,transparent 68%)}
   .ripple-good{background:radial-gradient(circle,rgba(31,157,85,.40) 0%,rgba(31,157,85,.14) 45%,transparent 68%)}
   .ripple-bad{background:radial-gradient(circle,rgba(214,69,61,.30) 0%,rgba(214,69,61,.10) 45%,transparent 68%)}
@@ -361,7 +361,7 @@
     70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
   @keyframes springPop{0%{transform:scale(.972)}42%{transform:scale(1.018)}68%{transform:scale(.996)}86%{transform:scale(1.004)}100%{transform:scale(1)}}
-  .opt.fx-pop{animation:springPop .55s var(--ease-out) both}
+  .opt.fx-pop{animation:springPop .77s var(--ease-out) both}
   /* correct: emerald wash from touch point + ring + bell + check draw */
   @keyframes washGood{0%{opacity:.95;transform:scale(.12)}100%{opacity:0;transform:scale(2.4)}}
   @keyframes ringGood{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55),0 10px 26px rgba(31,157,85,.20)}
@@ -371,41 +371,41 @@
     82%{transform:scale(1.11) rotate(2deg)}100%{transform:scale(1.1) rotate(0)}}
   @keyframes drawMark{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
   @keyframes drawX{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
-  .opt.fx-correct{animation:springPop .6s var(--ease-out) both,ringGood .95s var(--ease-out) both}
+  .opt.fx-correct{animation:springPop .84s var(--ease-out) both,ringGood 1.33s var(--ease-out) both}
   .opt.fx-correct::after,.opt.fx-reveal::after{opacity:1;transform-origin:var(--mx) var(--my);
     background:radial-gradient(420px circle at var(--mx) var(--my),rgba(31,157,85,.42),rgba(31,157,85,.10) 55%,transparent 72%);
-    animation:washGood .95s var(--ease-out) both}
-  .opt.fx-reveal{animation:ringGood .95s var(--ease-out) .18s both}
-  .opt.fx-reveal::after{animation-delay:.18s}
-  .opt.fx-correct .letter,.opt.fx-reveal .letter{animation:bell .8s var(--ease-out) both}
-  .opt.fx-reveal .letter{animation-delay:.18s}
-  .opt.fx-correct .mark-svg path{animation:drawMark .55s var(--ease-out) .14s both}
-  .opt.fx-reveal .mark-svg path{animation:drawMark .55s var(--ease-out) .34s both}
+    animation:washGood 1.33s var(--ease-out) both}
+  .opt.fx-reveal{animation:ringGood 1.33s var(--ease-out) .25s both}
+  .opt.fx-reveal::after{animation-delay:.25s}
+  .opt.fx-correct .letter,.opt.fx-reveal .letter{animation:bell 1.12s var(--ease-out) both}
+  .opt.fx-reveal .letter{animation-delay:.25s}
+  .opt.fx-correct .mark-svg path{animation:drawMark .77s var(--ease-out) .2s both}
+  .opt.fx-reveal .mark-svg path{animation:drawMark .77s var(--ease-out) .48s both}
   /* wrong: damped shake */
   @keyframes dampedShake{0%{transform:translateX(0) rotate(0)}14%{transform:translateX(-9px) rotate(-.5deg)}
     30%{transform:translateX(7.5px) rotate(.45deg)}46%{transform:translateX(-5.5px) rotate(-.32deg)}
     62%{transform:translateX(3.8px) rotate(.22deg)}76%{transform:translateX(-2.2px) rotate(-.12deg)}
     88%{transform:translateX(1.1px)}100%{transform:translateX(0) rotate(0)}}
-  .opt.fx-wrong{animation:dampedShake .62s var(--ease-soft) both;
+  .opt.fx-wrong{animation:dampedShake .87s var(--ease-soft) both;
     box-shadow:0 10px 26px rgba(214,69,61,.16)}
-  .opt.fx-wrong .mark-svg path{animation:drawX .45s var(--ease-out) .1s both}
+  .opt.fx-wrong .mark-svg path{animation:drawX .63s var(--ease-out) .14s both}
   .opt.dim{opacity:.55;filter:saturate(.55)}
 
   .feedback{position:relative;overflow:hidden}
   @keyframes fbIn{0%{opacity:0;transform:translateY(12px) scale(.975);filter:blur(3px)}
     65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-  .feedback.show{animation:fbIn .55s var(--ease-spring) both}
+  .feedback.show{animation:fbIn .77s var(--ease-spring) both}
   .feedback.show::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
-    transform:translateX(-130%) skewX(-16deg);animation:fbSheen .9s var(--ease-out) .15s both}
+    transform:translateX(-130%) skewX(-16deg);animation:fbSheen 1.26s var(--ease-out) .21s both}
   @keyframes fbSheen{to{transform:translateX(130%) skewX(-16deg)}}
   .navrow .btn-next{box-shadow:0 10px 24px rgba(10,77,158,.30)}
 
   /* question grid */
   @keyframes qnumIn{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
-  .qnum{animation:qnumIn .5s var(--ease-spring) both;animation-delay:min(calc(var(--i,0)*13ms),430ms)}
+  .qnum{animation:qnumIn .7s var(--ease-spring) both;animation-delay:min(calc(var(--i,0)*18ms),602ms)}
   @keyframes currentRing{0%{box-shadow:0 0 0 0 rgba(232,93,16,.5)}100%{box-shadow:0 0 0 9px rgba(232,93,16,0)}}
-  .qnum.current{animation:qnumIn .5s var(--ease-spring) both,currentRing 1.5s var(--ease-out) .5s infinite}
+  .qnum.current{animation:qnumIn .7s var(--ease-spring) both,currentRing 2.1s var(--ease-out) .7s infinite}
 
   /* result */
   .score-circle{position:relative;width:148px;height:148px;background:none;flex:none}
@@ -417,26 +417,26 @@
   .score-inner{position:absolute;inset:13px;width:auto;height:auto;box-shadow:inset 0 2px 10px rgba(18,52,99,.08)}
   .score-num{font-variant-numeric:tabular-nums}
   @keyframes scoreDone{0%{transform:scale(1)}38%{transform:scale(1.055)}68%{transform:scale(.99)}100%{transform:scale(1)}}
-  .score-circle.score-done{animation:scoreDone .65s var(--ease-spring) both}
-  .score-meta .statline span{animation:chipIn .55s var(--ease-spring) both}
-  .score-meta .statline span:nth-child(2){animation-delay:.1s}
-  .score-meta .statline span:nth-child(3){animation-delay:.2s}
-  .score-meta .statline span:nth-child(4){animation-delay:.3s}
-  .score-meta .statline span:nth-child(5){animation-delay:.4s}
+  .score-circle.score-done{animation:scoreDone .91s var(--ease-spring) both}
+  .score-meta .statline span{animation:chipIn .77s var(--ease-spring) both}
+  .score-meta .statline span:nth-child(2){animation-delay:.14s}
+  .score-meta .statline span:nth-child(3){animation-delay:.28s}
+  .score-meta .statline span:nth-child(4){animation-delay:.42s}
+  .score-meta .statline span:nth-child(5){animation-delay:.56s}
   @keyframes rowIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
-  #breakdown-body tr{animation:rowIn .6s var(--ease-expo) both;animation-delay:calc(180ms + var(--i,0)*95ms)}
+  #breakdown-body tr{animation:rowIn .84s var(--ease-expo) both;animation-delay:calc(252ms + var(--i,0)*133ms)}
   .bar{position:relative}
   .bar > div{position:relative;overflow:hidden;border-radius:99px;
     background:linear-gradient(90deg,var(--accent),#1280e8);
-    transition:width 1.15s var(--ease-expo)}
+    transition:width 1.61s var(--ease-expo)}
   .bar.mid > div{background:linear-gradient(90deg,#e85d10,#f59e0b)}
   .bar.weak > div{background:linear-gradient(90deg,#d6453d,#f0736b)}
   .bar > div::after{content:"";position:absolute;inset:0;
     background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.6) 50%,transparent 75%);
-    transform:translateX(-110%);animation:progressSheen 2.6s var(--ease-soft) infinite}
+    transform:translateX(-110%);animation:progressSheen 3.64s var(--ease-soft) infinite}
   @keyframes reviewIn{from{opacity:0;transform:translateY(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-  .review-item{animation:reviewIn .6s var(--ease-expo) both;animation-delay:min(calc(var(--i,0)*70ms),560ms)}
-  .r-opt{transition:transform .35s var(--ease-spring),box-shadow .35s var(--ease-out)}
+  .review-item{animation:reviewIn .84s var(--ease-expo) both;animation-delay:min(calc(var(--i,0)*98ms),784ms)}
+  .r-opt{transition:transform .49s var(--ease-spring),box-shadow .49s var(--ease-out)}
   @media (hover:hover){.r-opt:hover{transform:translateX(4px);box-shadow:0 8px 20px rgba(18,52,99,.12)}}
 
   /* modal spring */
@@ -445,8 +445,8 @@
   @keyframes modalSpring{0%{opacity:0;transform:translateY(34px) scale(.92);filter:blur(4px)}
     55%{opacity:1;filter:blur(0);transform:translateY(-5px) scale(1.018)}
     76%{transform:translateY(2px) scale(.996)}100%{opacity:1;transform:none;filter:none}}
-  .overlay:not(.hidden){animation:overlayIn .3s ease both}
-  .overlay:not(.hidden) .modal{animation:modalSpring .58s var(--ease-out) both;
+  .overlay:not(.hidden){animation:overlayIn .42s ease both}
+  .overlay:not(.hidden) .modal{animation:modalSpring .81s var(--ease-out) both;
     box-shadow:0 30px 70px rgba(14,32,58,.35),0 8px 22px rgba(14,32,58,.18)}
 
   @media (max-width:560px){
@@ -623,7 +623,7 @@ function spawnRipple(btn, touch, kind){
   sp.style.width = sp.style.height = size + "px";
   sp.style.left = touch.x + "%"; sp.style.top = touch.y + "%";
   btn.appendChild(sp);
-  setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 850);
+  setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1190);
 }
 
 /* Ngân hàng câu hỏi: nhúng nguyên văn từ questions.json (648 câu) */
@@ -956,7 +956,7 @@ function finishQuiz(auto){
     var pct = t ? Math.round(d.right / t * 100) : 0;
     var cls = pct < 50 ? "bar weak" : (pct < 75 ? "bar mid" : "bar");
     return "<tr style='--i:" + (rowIdx++) + "'><td><b>Bài " + l + "</b> <span style='color:var(--muted)'>(" + d.hp + ")</span></td>"
-      + "<td><div class='" + cls + "'><div data-w='" + pct + "' style='width:0%;transition-delay:" + (250 + (rowIdx-1) * 110) + "ms'></div></div></td>"
+      + "<td><div class='" + cls + "'><div data-w='" + pct + "' style='width:0%;transition-delay:" + (350 + (rowIdx-1) * 154) + "ms'></div></div></td>"
       + "<td class='num'><b>" + d.right + "</b>/" + t + " (" + pct + "%)</td>"
       + "<td class='num'>" + d.wrong + "</td>"
       + "<td class='num'>" + d.blank + "</td></tr>";
@@ -996,7 +996,7 @@ function animateScore(score, pct){
   if (arc) arc.style.strokeDasharray = CIRC;
   if (REDUCED){ paint(1); return; }
   paint(0);
-  var t0 = null, dur = 1400;
+  var t0 = null, dur = 1960;
   function frame(ts){
     if (!t0) t0 = ts;
     var t = Math.min((ts - t0) / dur, 1);
@@ -1132,7 +1132,7 @@ document.addEventListener("keydown", function(e){
 });
 
 buildSetup();
-setTimeout(function(){ $("screen-setup").classList.remove("screen-enter"); }, 1600);
+setTimeout(function(){ $("screen-setup").classList.remove("screen-enter"); }, 2240);
 </script>
 </body>
 </html>
